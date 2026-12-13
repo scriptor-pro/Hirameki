@@ -8,6 +8,7 @@ Summary:        Tiny desktop app to capture a single idea
 
 License:        MIT
 URL:            https://github.com/scriptor-pro/Hirameki
+Packager:       scriptor-pro <bvh@scriptor.pro>
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      x86_64
