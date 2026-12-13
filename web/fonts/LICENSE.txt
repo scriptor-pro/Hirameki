@@ -1,0 +1,21 @@
+Polices embarquées dans Hirameki
+
+B612 (interface) — Copyright 2012 The B612 Project Authors
+https://github.com/polarsys/b612 — SIL Open Font License 1.1, voir OFL-B612.txt.
+PolarSys, PolarSys B612 et B612 sont des marques de The Eclipse Foundation.
+
+Literata (texte des idées) — Copyright 2017 The Literata Project Authors
+https://github.com/googlefonts/literata — SIL Open Font License 1.1, voir OFL-Literata.txt.
+Literata est une marque de Google Inc.
+
+Noto Serif JP (les deux caractères 閃き du sous-titre) — (c) 2017-2024 Adobe
+https://github.com/notofonts/noto-cjk — SIL Open Font License 1.1, voir OFL-NotoSerifJP.txt.
+
+Modifications apportées (B612-Regular.woff2, B612-Bold.woff2, Literata-Regular.woff2,
+NotoSerifJP-hirameki.woff2) :
+- réduction aux caractères latins, à la ponctuation générale et à quelques symboles ;
+- conversion au format WOFF2 ;
+- Literata : ajout de l'espace fine insécable U+202F, associée au glyphe de
+  l'espace fine U+2009 existant ;
+- Noto Serif JP : réduction aux deux caractères 閃 et き.
+Voir scripts/build-fonts.py.

@@ -279,3 +279,8 @@ To override the storage location, set `MEMO_TORI_DATA_DIR` before launch.
 ## License
 
 MIT
+
+The bundled typefaces B612 (© The B612 Project Authors), Literata (© The Literata
+Project Authors) and Noto Serif JP (© Adobe) are licensed under the SIL Open Font
+License 1.1, subset and with a narrow no-break space added to Literata — see
+`web/fonts/LICENSE.txt`.
