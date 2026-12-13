@@ -1,0 +1,372 @@
+/*
+ * Hirameki — project page. Same type and palette as the app (web/style.css):
+ * B612 for the interface voice, Literata for prose, washi / sumi / ai,
+ * shu (vermilion) only for 閃き. Contrasts noted against --bg (WCAG 2.2 AA).
+ */
+
+@font-face {
+  font-family: "B612";
+  src: url("fonts/B612-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "B612";
+  src: url("fonts/B612-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("fonts/Literata-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* French narrow no-break space for B612, borrowed from Literata. */
+@font-face {
+  font-family: "B612";
+  src: url("fonts/Literata-Regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+202F;
+}
+
+@font-face {
+  font-family: "Hirameki JP";
+  src: url("fonts/NotoSerifJP-hirameki.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --bg: #f6f4ef;           /* washi */
+  --paper: #fbfaf7;
+  --white: #ffffff;
+  --ink: #1d1c1a;          /* sumi — 15.5:1 */
+  --muted: #5c5852;        /* 6.4:1 */
+  --edge: #cfc9bf;         /* decorative */
+  --edge-strong: #8b867e;  /* 3.3:1, boundaries */
+  --accent: #27457a;       /* ai — 8.6:1, white on it 9.5:1 */
+  --accent-strong: #1c3460;
+  --accent-soft: #e6ebf4;  /* accent text on it 7.9:1 */
+  --spark: #c03a2b;        /* shu — 4.9:1, only for 閃き */
+
+  --ui: "B612", system-ui, sans-serif;
+  --text: "Literata", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.085rem; /* Literata x-height matched to B612's */
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-strong);
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+[lang="ja"] {
+  font-family: "Hirameki JP", var(--text);
+  color: var(--spark);
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--ui);
+  font-weight: 700;
+  z-index: 1;
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  border-bottom: 1px solid var(--edge);
+}
+
+.top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--ui);
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.brand-def {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.top nav {
+  display: flex;
+  gap: 24px;
+  font-family: var(--ui);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-top: 64px;
+  padding-bottom: 40px;
+}
+
+.hero > * {
+  max-width: 880px;
+}
+
+.version {
+  margin: 0 0 16px;
+  font-family: var(--ui);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--ui);
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0 0 32px;
+  font-size: 1.3rem;
+  max-width: 40em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin: 0;
+  font-family: var(--ui);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--accent-strong);
+  color: var(--white);
+}
+
+/* ---------- Screenshots ---------- */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 32px;
+  padding-top: 16px;
+  padding-bottom: 56px;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(29 28 26 / 6%), 0 12px 32px rgb(29 28 26 / 8%);
+}
+
+.shots figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ---------- Features ---------- */
+
+.features {
+  padding-top: 24px;
+  padding-bottom: 56px;
+}
+
+h2 {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+
+.cards li {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+
+.cards h3 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+}
+
+.cards p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 6px;
+  font-family: var(--ui);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  border: 1px solid var(--edge-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--paper);
+}
+
+/* ---------- Install ---------- */
+
+.install {
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+
+.distros {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.distros div {
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+
+.distros dt {
+  font-family: var(--ui);
+  font-weight: 700;
+}
+
+.distros dd {
+  margin: 4px 0 0;
+}
+
+code {
+  font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  padding: 16px 20px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft); /* ink on it 14.2:1 */
+  border-radius: 12px;
+}
+
+/* ---------- Footer ---------- */
+
+.bottom {
+  border-top: 1px solid var(--edge);
+  padding: 24px 0 40px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.bottom p {
+  margin: 4px 0;
+}
+
+@media (forced-colors: active) {
+  .button,
+  .cards li,
+  .distros div {
+    border: 1px solid CanvasText;
+  }
+}

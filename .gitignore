@@ -49,3 +49,6 @@ provisoire-images/
 
 # Local data (development)
 data/ideas.txt
+
+# Design checker cache (impeccable)
+.impeccable/hook.cache.json

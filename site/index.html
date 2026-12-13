@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hirameki — notez l’idée avant qu’elle ne s’envole</title>
+    <meta name="description" content="Hirameki est une petite application de bureau libre qui capture une idée au moment où elle surgit et la garde chez vous, en texte brut. Version {{VERSION}}." />
+    <meta property="og:title" content="Hirameki {{VERSION}}" />
+    <meta property="og:description" content="Notez l’idée avant qu’elle ne s’envole. Une application de bureau libre, locale et accessible." />
+    <meta property="og:image" content="images/ecrire.png" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <header class="top">
+      <div class="wrap top-inner">
+        <p class="brand">
+          <span class="brand-name">Hirameki</span>
+          <span class="brand-def"><span lang="ja">閃き</span> — l’éclair d’une idée soudaine</span>
+        </p>
+        <nav aria-label="Navigation principale">
+          <a href="#installer">Installer</a>
+          <a href="https://github.com/scriptor-pro/Hirameki">Code source</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="hero wrap" aria-labelledby="titre">
+        <p class="version"><span class="pill">Version {{VERSION}}</span> Linux · logiciel libre</p>
+        <h1 id="titre">Notez l’idée avant qu’elle ne s’envole.</h1>
+        <p class="lead">
+          Hirameki est une toute petite application de bureau qui ne fait qu’une chose&#8239;:
+          capturer une idée au moment où elle surgit, et la garder chez vous, en texte brut.
+        </p>
+        <p class="actions">
+          <a class="button" href="#installer">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Installer Hirameki {{VERSION}}
+          </a>
+          <a class="link" href="https://github.com/scriptor-pro/Hirameki">Voir le code sur GitHub <span aria-hidden="true">→</span></a>
+        </p>
+      </section>
+
+      <section class="shots wrap" aria-label="Captures d’écran">
+        <figure>
+          <img src="images/ecrire.png" width="642" height="563"
+               alt="La fenêtre d’écriture d’Hirameki : la phrase « Je viens d’avoir l’idée suivante : » en haut d’une page blanche, une idée en cours de rédaction, et le bouton Enregistrer avec son raccourci Ctrl + Entrée." />
+          <figcaption>Une phrase vous attend&#8239;; vous n’avez plus qu’à la compléter.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/relire.png" width="642" height="563"
+               alt="La liste des idées d’Hirameki : quatre idées, la plus récente en haut, chacune avec une case « effacer »." />
+          <figcaption>Les plus récentes en haut. Effacer d’un geste, avec confirmation.</figcaption>
+        </figure>
+      </section>
+
+      <section class="features wrap" aria-labelledby="pourquoi">
+        <h2 id="pourquoi">Pourquoi Hirameki</h2>
+        <ul class="cards">
+          <li>
+            <h3>Une seule chose, bien faite</h3>
+            <p>Pas de compte, pas de dossiers, pas de réglages. Un champ, un bouton, et <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> pour enregistrer.</p>
+          </li>
+          <li>
+            <h3>Vos idées restent chez vous</h3>
+            <p>Un simple fichier texte sur votre ordinateur, que vous pouvez copier, sauvegarder ou ouvrir avec n’importe quel éditeur. Aucun serveur, aucune synchronisation.</p>
+          </li>
+          <li>
+            <h3>Lisible par tout le monde</h3>
+            <p>B612, dessinée pour les cockpits, pour l’interface&#8239;; Literata pour vos idées. Des contrastes conformes aux règles d’accessibilité WCAG 2.2 AA, et tout se fait au clavier.</p>
+          </li>
+          <li>
+            <h3>En français et en anglais</h3>
+            <p>Hirameki parle la langue de votre système, et respecte la typographie française jusqu’aux espaces fines.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="install wrap" id="installer" aria-labelledby="installer-titre">
+        <h2 id="installer-titre">Installer Hirameki {{VERSION}}</h2>
+        <p>Téléchargez le paquet de votre distribution sur la <a href="https://github.com/scriptor-pro/Hirameki/releases/latest">page des versions</a>, puis installez-le&#8239;:</p>
+        <dl class="distros">
+          <div>
+            <dt>Debian, Ubuntu, Linux Mint</dt>
+            <dd><code>sudo apt install ./hirameki_{{VERSION}}_amd64.deb</code></dd>
+          </div>
+          <div>
+            <dt>Fedora</dt>
+            <dd><code>sudo dnf install ./hirameki-{{VERSION}}-*.x86_64.rpm</code></dd>
+          </div>
+          <div>
+            <dt>openSUSE</dt>
+            <dd><code>sudo zypper install ./hirameki-{{VERSION}}-*.x86_64.rpm</code></dd>
+          </div>
+          <div>
+            <dt>Flatpak (Flathub) et Arch Linux (AUR)</dt>
+            <dd>Bientôt disponibles.</dd>
+          </div>
+        </dl>
+        <p class="note"><strong>Vous utilisiez Memo Tori&#8239;?</strong> C’était l’ancien nom d’Hirameki. La nouvelle version le remplace et reprend vos idées automatiquement.</p>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="wrap">
+        <p>Hirameki — <span lang="ja">閃き</span>, l’éclair d’une idée soudaine. Logiciel libre sous licence MIT.</p>
+        <p>Polices B612, Literata et Noto Serif JP sous licence SIL Open Font License 1.1. <a href="https://github.com/scriptor-pro/Hirameki">Code source sur GitHub</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>
