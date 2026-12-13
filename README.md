@@ -34,15 +34,14 @@ Docs:
 - `docs/README.md`
 
 **System Requirements:**
-- Debian 11+, Ubuntu 20.04+, or compatible Linux distribution
-- Python 3.10+, GTK3, WebKit2
+- .deb: Debian 13+, Ubuntu 24.04+ (uses Debian's python3-webview); .rpm: Fedora with webkit2gtk4.1
+- Python 3.10+, GTK3, WebKitGTK (WebKit2 4.1)
 
 ## 🚀 Quick Start
 
 **1. Install:**
 ```bash
-sudo dpkg -i hirameki_<version>_amd64.deb
-sudo apt-get install -f
+sudo apt install ./hirameki_<version>_all.deb
 ```
 
 **2. Set up keyboard shortcut (optional):**
@@ -82,13 +81,13 @@ No editing, no search, no metadata, no sync.
 - Embedded HTML/CSS/JS (no frontend framework)
 - Storage: UTF-8 plain text with `---` separators
 
-## Requirements (MX Linux 23 / Debian 12)
+## Requirements for running from source (Debian 13 / Ubuntu 24.04)
 
 System packages:
 
 ```bash
 sudo apt update
-sudo apt install -y python3-venv python3-pip python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.0
+sudo apt install -y python3-webview python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1
 ```
 
 ## Linux compatibility
@@ -97,7 +96,7 @@ Hirameki targets Linux distributions that provide GTK3 + WebKit2 + Python 3.
 
 Known compatible families:
 
-- Debian 11/12 and derivatives (MX Linux 23, Ubuntu 20.04+, Linux Mint)
+- Debian 13+ and derivatives (Ubuntu 24.04+, Linux Mint 22+)
 - Fedora 36+
 - Arch / Manjaro
 

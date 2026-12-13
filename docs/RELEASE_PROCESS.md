@@ -200,7 +200,7 @@ git push origin "$TAG"
 gh release create "$TAG" \
   --title "Hirameki v${VERSION}" \
   --notes-file "RELEASE_NOTES_${VERSION}.md" \
-  "dist/hirameki_${VERSION}_amd64.deb" \
+  "dist/hirameki_${VERSION}_all.deb" \
   "dist/checksums_${VERSION}.txt"
 ```
 
@@ -229,7 +229,7 @@ If you prefer using GitHub's web interface:
 ### Step 4: Upload Assets
 
 Drag and drop or browse to upload:
-- `dist/hirameki_0.2.0_amd64.deb`
+- `dist/hirameki_0.2.0_all.deb`
 - `dist/checksums_0.2.0.txt`
 
 ### Step 5: Publish
@@ -343,8 +343,8 @@ bash scripts/build-deb.sh
 ```bash
 VERSION=$(cat VERSION)
 cd dist
-sha256sum "hirameki_${VERSION}_amd64.deb" > "checksums_${VERSION}.txt"
-md5sum "hirameki_${VERSION}_amd64.deb" >> "checksums_${VERSION}.txt"
+sha256sum "hirameki_${VERSION}_all.deb" > "checksums_${VERSION}.txt"
+md5sum "hirameki_${VERSION}_all.deb" >> "checksums_${VERSION}.txt"
 ```
 
 ### Problem: GitHub CLI not authenticated

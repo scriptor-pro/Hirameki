@@ -8,7 +8,7 @@ Complete step-by-step guide for installing Hirameki and setting up the keyboard 
 
 ### System Requirements
 
-- **Operating System**: Linux (Debian 11+, Ubuntu 20.04+, Fedora 36+, Arch, or compatible)
+- **Operating System**: Linux (.deb: Debian 13+, Ubuntu 24.04+; .rpm: recent Fedora; Arch)
 - **Python**: Python 3.10 or newer
 - **Desktop Environment**: Any supported DE (XFCE, GNOME, KDE, MATE, Cinnamon, i3, Sway, LXDE, LXQt)
 
@@ -80,7 +80,7 @@ bash scripts/build-deb.sh
 
 **Step 2: Install the package**
 ```bash
-sudo dpkg -i hirameki_*.deb
+sudo apt install ./hirameki_*.deb
 sudo apt-get install -f  # Fix any missing dependencies
 ```
 
@@ -313,7 +313,7 @@ bash scripts/build-deb.sh
 
 **Step 2: Install the update**
 ```bash
-sudo dpkg -i hirameki_*.deb
+sudo apt install ./hirameki_*.deb
 ```
 
 ---

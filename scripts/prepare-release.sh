@@ -96,7 +96,7 @@ fi
 # Generate checksums
 echo ""
 echo "Generating checksums..."
-DEB_FILE="dist/hirameki_${VERSION}_amd64.deb"
+DEB_FILE="dist/hirameki_${VERSION}_all.deb"
 CHECKSUMS_FILE="dist/checksums_${VERSION}.txt"
 
 if [ ! -f "$DEB_FILE" ]; then
@@ -105,8 +105,8 @@ if [ ! -f "$DEB_FILE" ]; then
 fi
 
 cd dist
-sha256sum "hirameki_${VERSION}_amd64.deb" > "checksums_${VERSION}.txt"
-md5sum "hirameki_${VERSION}_amd64.deb" >> "checksums_${VERSION}.txt"
+sha256sum "hirameki_${VERSION}_all.deb" > "checksums_${VERSION}.txt"
+md5sum "hirameki_${VERSION}_all.deb" >> "checksums_${VERSION}.txt"
 cd ..
 
 echo "✓ Checksums generated: $CHECKSUMS_FILE"

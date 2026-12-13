@@ -12,11 +12,11 @@ Get up and running with Hirameki in **2 minutes**!
 
 Download from GitHub Releases: https://github.com/scriptor-pro/Hirameki/releases/latest
 
-File: `hirameki_0.2.0_amd64.deb`
+File: `hirameki_0.2.0_all.deb`
 
 **Compatible with:**
-- Debian 11+
-- Ubuntu 20.04+
+- Debian 13+ (.deb)
+- Ubuntu 24.04+ (.deb)
 - Linux Mint 20+
 - MX Linux 23+
 - Pop!_OS 20.04+
@@ -35,7 +35,7 @@ cd hirameki
 ### If using .deb package:
 
 ```bash
-sudo dpkg -i hirameki_0.2.0_amd64.deb
+sudo apt install ./hirameki_<version>_all.deb
 sudo apt-get install -f  # Fix any missing dependencies
 ```
 

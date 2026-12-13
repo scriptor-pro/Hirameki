@@ -50,7 +50,7 @@ fi
 ASSETS=()
 
 # .deb (required)
-DEB_FILE="dist/hirameki_${VERSION}_amd64.deb"
+DEB_FILE="dist/hirameki_${VERSION}_all.deb"
 if [ ! -f "$DEB_FILE" ]; then
     echo "Error: Package file not found: $DEB_FILE"
     echo "Build it first with: bash scripts/build-deb.sh"
