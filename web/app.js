@@ -18,12 +18,12 @@ const emptyState = document.getElementById("empty-state");
 const formError = document.getElementById("form-error");
 
 const FALLBACK_TRANSLATIONS = {
-  textarea_label: "Your idea",
-  textarea_placeholder: "Your idea:",
+  textarea_label: "I just had this idea:",
   counter_format: "{count} / {max}",
   submit_button: "Save",
   show_list_button: "See my ideas",
-  shortcut_hint: "Ctrl+Enter to save",
+  shortcut_keys: "Ctrl+Enter",
+  tagline: "— a sudden flash of inspiration",
   saved_message: "Idea saved.",
   form_error: "Unable to save this idea.",
   list_title: "My ideas",
@@ -33,6 +33,12 @@ const FALLBACK_TRANSLATIONS = {
   delete_confirm: "Delete this idea?",
   html_lang: "en",
 };
+
+// Decorative: the "delete" word next to it carries the meaning.
+const TRASH_ICON =
+  '<svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" ' +
+  'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
 
 let translations = {};
 let saving = false;
@@ -58,14 +64,22 @@ function applyTranslations() {
     }
   });
 
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    const key = el.getAttribute("data-i18n-placeholder");
-    if (translations[key]) {
-      el.setAttribute("placeholder", translations[key]);
-    }
-  });
-
+  renderShortcutKeys();
   updateCounter();
+}
+
+// Each key of "Ctrl+Enter" in its own <kbd>, inside the submit button.
+function renderShortcutKeys() {
+  const keys = document.getElementById("submit-keys");
+  keys.replaceChildren();
+  t("shortcut_keys").split("+").forEach((key, i) => {
+    if (i > 0) {
+      keys.append("+");
+    }
+    const kbd = document.createElement("kbd");
+    kbd.textContent = key;
+    keys.append(kbd);
+  });
 }
 
 function canSubmit() {
@@ -163,6 +177,7 @@ function renderIdeas(ideas) {
     span.textContent = t("delete_label");
 
     label.appendChild(checkbox);
+    label.insertAdjacentHTML("beforeend", TRASH_ICON);
     label.appendChild(span);
     item.appendChild(text);
     item.appendChild(label);

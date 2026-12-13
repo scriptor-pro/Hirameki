@@ -22,12 +22,12 @@ TRANSLATIONS = {
         "window_title": "Hirameki",
 
         # Form view
-        "textarea_label": "Your idea",
-        "textarea_placeholder": "Your idea:",
+        "textarea_label": "I just had this idea:",
         "counter_format": "{count} / {max}",
         "submit_button": "Save",
         "show_list_button": "See my ideas",
-        "shortcut_hint": "Ctrl+Enter to save",
+        "shortcut_keys": "Ctrl+Enter",
+        "tagline": "— a sudden flash of inspiration",
         "saved_message": "Idea saved.",
         "form_error": "Unable to save this idea.",
 
@@ -46,12 +46,12 @@ TRANSLATIONS = {
         "window_title": "Hirameki",
 
         # Form view (French typography: narrow no-break space before : and ?)
-        "textarea_label": "Ton idée",
-        "textarea_placeholder": "Ton idée\u202f:",
+        "textarea_label": "Je viens d’avoir l’idée suivante\u202f:",
         "counter_format": "{count} / {max}",
         "submit_button": "Enregistrer",
         "show_list_button": "Consulter mes idées",
-        "shortcut_hint": "Ctrl+Entrée pour enregistrer",
+        "shortcut_keys": "Ctrl+Entrée",
+        "tagline": "— l’éclair d’une idée soudaine",
         "saved_message": "Idée enregistrée.",
         "form_error": "Impossible d'enregistrer cette idée.",
 

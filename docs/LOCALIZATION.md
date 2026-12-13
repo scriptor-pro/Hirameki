@@ -126,7 +126,7 @@ TRANSLATIONS = {
 | Key | English | French | Usage |
 |-----|---------|--------|-------|
 | `window_title` | Memo Tori | Memo Tori | Application window title |
-| `textarea_placeholder` | Your idea: | Ton idée : | Text input placeholder |
+| `textarea_label` | I just had this idea: | Je viens d’avoir l’idée suivante : | Visible label above the text field |
 | `counter_format` | {count} / {max} | {count} / {max} | Character counter |
 | `submit_button` | Save this idea | Sauvegarder cette idée | Submit button |
 | `show_list_button` | Ideas list | Liste des idées | Show list button |
@@ -182,7 +182,7 @@ TRANSLATIONS = {
     "fr": { ... },
     "es": {
         "window_title": "Memo Tori",
-        "textarea_placeholder": "Tu idea:",
+        "textarea_label": "Se me acaba de ocurrir esta idea:",
         "submit_button": "Guardar esta idea",
         # ... add all translation keys
     }

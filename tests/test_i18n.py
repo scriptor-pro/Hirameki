@@ -199,7 +199,7 @@ class TestTranslationCompleteness:
         """Required translation keys should be present"""
         required_keys = [
             "window_title",
-            "textarea_placeholder",
+            "textarea_label",
             "counter_format",
             "submit_button",
             "show_list_button",
