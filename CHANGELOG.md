@@ -5,6 +5,27 @@ All notable changes to Hirameki (named Memo Tori up to 0.2.x) will be documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-13
+
+### Added
+- Dark mode, following the system setting: the washi-sumi-ai palette at
+  night, every colour pair checked against WCAG 2.2 AA.
+- Empty list: a spark, the message and a link to write the first idea.
+- Cut ideas fade from ink to grey on their last lines.
+- On macOS the shortcut reads Cmd+Enter.
+- Project page: new screenshots of the real app and a social preview image
+  (`scripts/screenshots.py`, `assets/social-preview.html`).
+
+### Changed
+- Deleting an idea asks for confirmation inside its card (Delete / Cancel,
+  Escape cancels) instead of a system dialog.
+- Window 640×620 (was 560); text column limited to 660 px for shorter lines.
+
+### Fixed
+- The language is read like gettext (LANGUAGE, LC_ALL, LC_MESSAGES, LANG);
+  the deprecated `locale.getdefaultlocale` is gone.
+- The pre-commit hook tests the staged content, not the working tree.
+
 ## [0.3.2] - 2026-12-13
 
 ### Fixed

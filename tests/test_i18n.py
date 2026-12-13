@@ -4,7 +4,7 @@ Unit tests for i18n module (internationalization)
 import os
 import locale
 import pytest
-from unittest.mock import patch
+from unittest.mock import MagicMock
 import i18n
 
 
@@ -41,61 +41,89 @@ class TestDetectLanguage:
         result = i18n.detect_language()
         assert result in i18n.LANGUAGES
     
-    @patch('locale.getdefaultlocale')
-    def test_detect_from_system_locale_french(self, mock_locale, monkeypatch):
-        """Should detect French from system locale"""
-        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
-        mock_locale.return_value = ("fr_FR", "UTF-8")
+    @staticmethod
+    def _locale_env(monkeypatch, getlocale=(None, None), **env):
+        """Only the given locale variables are set; Python's own locale is mocked."""
+        for var in ("HIRAMEKI_LANG", "LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+            monkeypatch.delenv(var, raising=False)
+        for var, value in env.items():
+            monkeypatch.setenv(var, value)
+        mock = MagicMock(return_value=getlocale)
+        monkeypatch.setattr(i18n.locale, "getlocale", mock)
+        return mock
+
+    def test_detect_from_system_locale_french(self, monkeypatch):
+        """Should detect French from LANG"""
+        self._locale_env(monkeypatch, LANG="fr_FR.UTF-8")
         assert i18n.detect_language() == "fr"
-    
-    @patch('locale.getdefaultlocale')
-    def test_detect_from_system_locale_english(self, mock_locale, monkeypatch):
-        """Should detect English from system locale"""
-        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
-        mock_locale.return_value = ("en_US", "UTF-8")
+
+    def test_detect_from_system_locale_english(self, monkeypatch):
+        """Should detect English from LANG"""
+        self._locale_env(monkeypatch, LANG="en_US.UTF-8")
         assert i18n.detect_language() == "en"
-    
-    @patch('locale.getdefaultlocale')
-    def test_detect_from_system_locale_variants(self, mock_locale, monkeypatch):
-        """Should handle various locale variants"""
-        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
-        
-        # French variants
-        for loc in ["fr_BE", "fr_CA", "fr_CH"]:
-            mock_locale.return_value = (loc, "UTF-8")
+
+    def test_detect_from_system_locale_variants(self, monkeypatch):
+        """Should handle regional variants and modifiers"""
+        for loc in ["fr_BE.UTF-8", "fr_CA", "fr_CH.UTF-8@euro"]:
+            self._locale_env(monkeypatch, LANG=loc)
             assert i18n.detect_language() == "fr"
-        
-        # English variants
-        for loc in ["en_GB", "en_CA", "en_AU"]:
-            mock_locale.return_value = (loc, "UTF-8")
+        for loc in ["en_GB.UTF-8", "en_CA", "en_AU"]:
+            self._locale_env(monkeypatch, LANG=loc)
             assert i18n.detect_language() == "en"
-    
-    @patch('locale.getdefaultlocale')
-    def test_unsupported_locale_falls_back_to_default(self, mock_locale, monkeypatch):
+
+    def test_unsupported_locale_falls_back_to_default(self, monkeypatch):
         """Should fall back to default for unsupported locales"""
-        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
-        mock_locale.return_value = ("de_DE", "UTF-8")
+        self._locale_env(monkeypatch, LANG="de_DE.UTF-8")
         assert i18n.detect_language() == i18n.DEFAULT_LANGUAGE
-    
-    @patch('locale.getdefaultlocale')
-    def test_none_locale_falls_back_to_default(self, mock_locale, monkeypatch):
-        """Should fall back to default when locale is None"""
-        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
-        mock_locale.return_value = (None, None)
+
+    def test_c_locale_falls_back_to_default(self, monkeypatch):
+        """C / POSIX mean no preference"""
+        for value in ("C", "POSIX", "C.UTF-8"):
+            self._locale_env(monkeypatch, LANG=value)
+            assert i18n.detect_language() == i18n.DEFAULT_LANGUAGE
+
+    def test_language_list_picks_first_supported(self, monkeypatch):
+        """LANGUAGE is a priority list and beats LANG"""
+        self._locale_env(monkeypatch, LANGUAGE="de:fr:en", LANG="en_US.UTF-8")
+        assert i18n.detect_language() == "fr"
+
+    def test_lc_messages_beats_lang(self, monkeypatch):
+        """LC_MESSAGES sets the interface language over LANG"""
+        self._locale_env(monkeypatch, LC_MESSAGES="en_GB.UTF-8", LANG="fr_FR.UTF-8")
+        assert i18n.detect_language() == "en"
+
+    def test_lc_all_beats_everything_but_language(self, monkeypatch):
+        """LC_ALL overrides LC_MESSAGES and LANG"""
+        self._locale_env(monkeypatch, LC_ALL="fr_FR.UTF-8", LC_MESSAGES="en_US.UTF-8", LANG="en_US.UTF-8")
+        assert i18n.detect_language() == "fr"
+
+    def test_python_locale_used_without_variables(self, monkeypatch):
+        """No variables (Windows, macOS apps): Python's start-up locale decides"""
+        mock = self._locale_env(monkeypatch, getlocale=("fr_FR", "UTF-8"))
+        assert i18n.detect_language() == "fr"
+        mock.assert_called_once()
+
+    def test_windows_locale_name(self, monkeypatch):
+        """Windows names such as French_France are understood"""
+        self._locale_env(monkeypatch, getlocale=("French_France", "1252"))
+        assert i18n.detect_language() == "fr"
+
+    def test_none_locale_falls_back_to_default(self, monkeypatch):
+        """Should fall back to default when nothing is known"""
+        self._locale_env(monkeypatch, getlocale=(None, None))
         assert i18n.detect_language() == i18n.DEFAULT_LANGUAGE
-    
-    @patch('locale.getdefaultlocale')
-    def test_locale_error_falls_back_to_default(self, mock_locale, monkeypatch):
-        """Should fall back to default when locale raises error"""
-        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
-        mock_locale.side_effect = ValueError("Locale error")
+
+    def test_locale_error_falls_back_to_default(self, monkeypatch):
+        """Should fall back to default when the locale cannot be read"""
+        mock = self._locale_env(monkeypatch)
+        mock.side_effect = ValueError("Locale error")
         assert i18n.detect_language() == i18n.DEFAULT_LANGUAGE
-    
+
     def test_env_variable_takes_precedence_over_locale(self, monkeypatch):
-        """Environment variable should take precedence over system locale"""
+        """HIRAMEKI_LANG takes precedence over every locale setting"""
+        self._locale_env(monkeypatch, LANGUAGE="fr", LANG="fr_FR.UTF-8")
         monkeypatch.setenv("HIRAMEKI_LANG", "en")
-        with patch('locale.getdefaultlocale', return_value=("fr_FR", "UTF-8")):
-            assert i18n.detect_language() == "en"
+        assert i18n.detect_language() == "en"
 
 
 class TestGetTranslations:
@@ -209,6 +237,9 @@ class TestTranslationCompleteness:
             "empty_state",
             "delete_label",
             "delete_confirm",
+            "delete_yes",
+            "delete_cancel",
+            "empty_action",
             "html_lang",
         ]
         

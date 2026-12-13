@@ -73,13 +73,17 @@ STATES = [
     ("Capture d’une idée", ""),
     ("Capture — texte saisi", TYPE_TEXT),
     ("Liste des idées", "setTimeout(showList, 0);"),
+    ("Liste — confirmation", "setTimeout(async () => { await showList(); "
+     "const box = document.querySelector('.idea-card input'); box.checked = true; "
+     "box.dispatchEvent(new Event('change')); }, 0);"),
+    ("Liste vide", "window.pywebview.api.list_ideas = async () => []; setTimeout(showList, 0);"),
 ]
 
 def write_page(name, heading, columns):
     """One column per (label, css), one row per state."""
     figures = "\n".join(
         f'<figure><figcaption>{label} — {title}</figcaption>'
-        f'<iframe width="640" height="560" title="{label} — {title}" '
+        f'<iframe width="640" height="620" title="{label} — {title}" '
         f'srcdoc="{frame(after_ready, css)}"></iframe></figure>'
         for title, after_ready in STATES
         for label, css in columns
@@ -95,7 +99,7 @@ def write_page(name, heading, columns):
   figcaption {{ margin-bottom: 8px; font-weight: 600; }}
   iframe {{ border: 1px solid #555; border-radius: 6px; background: #fff; }}
 </style>
-<h1>Hirameki — {heading} ({lang}, fenêtre 640×560)</h1>
+<h1>Hirameki — {heading} ({lang}, fenêtre 640×620)</h1>
 <main>
 {figures}
 </main>

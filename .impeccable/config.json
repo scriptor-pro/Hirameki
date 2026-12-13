@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-13T11:38:32.183Z",
         "reason": "Deliberate washi-sumi-ai palette chosen by the owner after comparing beige, washi and neutral white mock-ups; all 21 colour pairs verified WCAG 2.2 AA."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "web/style.css"
+        ],
+        "createdAt": "2026-12-13T21:05:00.000Z",
+        "reason": "Functional fade marking a truncated idea (300-char preview), requested by the owner; ink to muted, every word stays WCAG AA (6.4:1 light, 7.5:1 dark)."
       }
     ]
   }

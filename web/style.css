@@ -66,13 +66,39 @@
   --accent-soft: #e6ebf4;  /* accent text on it 7.9:1 */
   --spark: #c03a2b;        /* shu — 4.9:1 on --bg */
   --success: #1d5e2a;      /* 7.1:1 on --bg */
-  --danger: #9f1c22;       /* 7.2:1 on --bg */
+  --danger: #9f1c22;       /* 7.2:1 on --bg, white text on it 7.9:1 */
+  --sheet: #ffffff;        /* the writing sheet */
+  --on-accent: #ffffff;    /* text on --accent and --danger */
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
   --font: "B612", system-ui, sans-serif;
   /* Ideas' text. Literata's x-height (0.507 em) is smaller than B612's
      (0.550 em): sizes are scaled x1.085 so both look the same size. */
   --font-text: "Literata", Georgia, serif;
   --radius: 12px;
+  color-scheme: light dark;
+}
+
+/* Sumi night: the same three inks inverted. Ratios on --bg #161513 unless
+   noted; recomputed for WCAG 2.2 AA like the light theme. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161513;
+    --paper: #1d1c19;
+    --sheet: #22211e;
+    --ink: #ece8e0;          /* 14.9:1, 13.2:1 on --sheet */
+    --muted: #aba59b;        /* 7.5:1, 6.6:1 on --sheet */
+    --edge: #34312d;         /* decorative separators only */
+    --edge-strong: #7d776e;  /* 4.1:1, 3.6:1 on --sheet (1.4.11) */
+    --accent: #9fb6e3;       /* 8.9:1; --on-accent text on it 8.5:1 */
+    --accent-strong: #c3d2f0;
+    --accent-soft: #243150;  /* accent text on it 6.3:1 */
+    --spark: #f08372;        /* 7.1:1 */
+    --success: #86cf92;      /* 9.9:1 */
+    --danger: #f2948d;       /* 8.2:1; --on-accent text on it 7.8:1 */
+    --on-accent: #111a2c;
+    --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='%23111a2c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
 }
 
 * {
@@ -97,8 +123,9 @@ body {
 
 /* Full-height column: the writing area takes all the space the window
    gives it instead of leaving an empty bottom half. */
+/* 660px: about 70 characters of Literata per line in the writing sheet. */
 .app {
-  max-width: 760px;
+  max-width: 660px;
   height: 100%;
   margin: 0 auto;
   padding: 16px 20px 20px;
@@ -182,7 +209,7 @@ body {
   border: 1px solid var(--edge-strong);
   border-radius: 10px;
   padding: 14px 16px;
-  background: #ffffff;
+  background: var(--sheet);
   cursor: text;
 }
 
@@ -199,7 +226,7 @@ body {
   margin: 0 0 4px;
   font-family: var(--font-text);
   font-size: 1.085rem; /* 1rem x1.085, Literata's x-height correction */
-  color: var(--muted); /* 7.1:1 on white */
+  color: var(--muted); /* 7.1:1 on --sheet */
 }
 
 textarea {
@@ -289,12 +316,12 @@ button {
   border-radius: 10px;
   border: 1px solid transparent;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   cursor: pointer;
 }
 
 /* Shortcut keys inside the submit button: drawn in the button's own colour
-   so they follow the enabled (white) and disabled (green) states. */
+   so they follow the enabled (white) and disabled (indigo) states. */
 .keys kbd {
   display: inline-block;
   margin: 0 2px;
@@ -406,6 +433,7 @@ button:disabled {
 
 .idea-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 16px;
   padding: 14px 4px;
@@ -416,7 +444,20 @@ button:disabled {
   border-top: none;
 }
 
-.idea-card p {
+/* Cut ideas fade from ink to muted on their last lines: the fade still
+   ends at 6.4:1 (light) and 7.5:1 (dark), so every word stays AA. */
+.idea-card > p.truncated {
+  color: transparent;
+  background-image: linear-gradient(to bottom, var(--ink) calc(100% - 3.2em), var(--muted));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.idea-card > p.truncated::selection {
+  color: var(--ink);
+}
+
+.idea-card > p {
   flex: 1;
   margin: 0;
   font-family: var(--font-text);
@@ -461,7 +502,7 @@ button:disabled {
 .idea-card input[type="checkbox"]:checked {
   border-color: var(--danger);
   background-color: var(--danger);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: var(--check);
 }
 
 .idea-card input[type="checkbox"]:focus-visible {
@@ -469,9 +510,59 @@ button:disabled {
   outline-offset: 2px;
 }
 
+/* Lets the empty state take the space. */
+.ideas:empty {
+  display: none;
+}
+
+/* Micro-confirmation, opened under the idea when its box is ticked. */
+.confirm {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+}
+
+.confirm p {
+  margin: 0 auto 0 0;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.confirm button {
+  padding: 8px 16px;
+}
+
+.danger {
+  background: var(--danger);
+}
+
+button.danger:hover:not(:disabled) {
+  background: var(--danger);
+  filter: brightness(0.9);
+}
+
+/* Empty list: the spark waits, one step back to the form. */
 .empty {
-  margin: 16px 0 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-bottom: 48px;
   color: var(--muted);
+  text-align: center;
+}
+
+.empty p {
+  margin: 8px 0 0;
+}
+
+.empty-spark {
+  color: var(--spark);
 }
 
 /* ---------- Preferences ---------- */
@@ -505,6 +596,11 @@ button:disabled {
   button:focus-visible,
   .field:focus-within {
     outline: 3px solid Highlight;
+  }
+
+  .idea-card > p.truncated {
+    color: CanvasText;
+    background: none;
   }
 
   /* Forced colours would erase the hand-drawn check: use the native box. */

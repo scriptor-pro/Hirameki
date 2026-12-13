@@ -414,6 +414,9 @@ class TestApiGetTranslations:
             "empty_state",
             "delete_label",
             "delete_confirm",
+            "delete_yes",
+            "delete_cancel",
+            "empty_action",
             "html_lang",
         ]
         
