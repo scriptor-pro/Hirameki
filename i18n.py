@@ -80,19 +80,45 @@ def detect_language():
     if env_lang in LANGUAGES:
         return env_lang
     
-    # Try to detect from system locale
-    try:
-        system_locale, _ = locale.getdefaultlocale()
-        if system_locale:
-            # Extract language code (e.g., 'fr_FR' -> 'fr')
-            lang_code = system_locale.split('_')[0].lower()
-            if lang_code in LANGUAGES:
-                return lang_code
-    except (ValueError, AttributeError):
-        pass
-    
+    for code in _system_languages():
+        if code in LANGUAGES:
+            return code
+
     # Fallback to default
     return DEFAULT_LANGUAGE
+
+
+# Windows reports locale names such as "French_France".
+_WINDOWS_NAMES = {"french": "fr", "english": "en"}
+
+
+def _language_code(name):
+    """'fr_BE.UTF-8' -> 'fr'; 'French_France' -> 'fr'; 'C' or '' -> None."""
+    code = name.split(".")[0].split("@")[0].split("_")[0].strip().lower()
+    code = _WINDOWS_NAMES.get(code, code)
+    return code if code and code not in ("c", "posix") else None
+
+
+def _system_languages():
+    """The user's preferred language codes, most preferred first.
+
+    Reads the variables gettext uses, in its order: LANGUAGE (a ':'-separated
+    priority list), then the first set of LC_ALL, LC_MESSAGES, LANG. Without
+    them (common for Windows and macOS apps), falls back to the locale Python
+    set up at start-up. Replaces locale.getdefaultlocale(), removed in 3.15.
+    """
+    names = os.environ.get("LANGUAGE", "").split(":")
+    for var in ("LC_ALL", "LC_MESSAGES", "LANG"):
+        if os.environ.get(var):
+            names.append(os.environ[var])
+            break
+    else:
+        try:
+            names.append(locale.getlocale(locale.LC_CTYPE)[0] or "")
+        except ValueError:
+            pass
+    codes = [_language_code(name) for name in names]
+    return [code for code in codes if code]
 
 
 def get_translations(lang=None):
