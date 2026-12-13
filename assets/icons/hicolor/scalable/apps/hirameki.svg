@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hirameki app icon. Palette of the app: washi #f6f4ef (paper), ai #27457a
+  (indigo), shu #c03a2b (vermilion). Plain paths and flat fills only, so
+  librsvg (GNOME, XFCE, Cinnamon, MATE) and Qt SVG (KDE) render it alike.
+  Small sizes (16–24 px) use icon-small.svg.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Hirameki</title>
+  <!-- washi tile with an indigo rim: stands out on light and dark panels -->
+  <rect x="11" y="11" width="106" height="106" rx="24" ry="24" fill="#f6f4ef" stroke="#27457a" stroke-width="6"/>
+  <!-- the spark of the idea (same drawing as the app's sparkle) -->
+  <path fill="#27457a" d="M58 30c3.2 21 13.6 31.4 34.6 34.6c-21 3.2-31.4 13.6-34.6 34.6c-3.2-21-13.6-31.4-34.6-34.6c21-3.2 31.4-13.6 34.6-34.6z"/>
+  <!-- shu: the flash -->
+  <path fill="#c03a2b" d="M92 24c1.1 7.3 4.7 10.9 12 12c-7.3 1.1-10.9 4.7-12 12c-1.1-7.3-4.7-10.9-12-12c7.3-1.1 10.9-4.7 12-12z"/>
+</svg>
