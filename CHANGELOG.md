@@ -5,6 +5,18 @@ All notable changes to Hirameki (named Memo Tori up to 0.2.x) will be documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.2] - 2026-12-13
+
+### Fixed
+- Security: the .deb's files were owned by the account that built it (`runner`,
+  uid 1001, on GitHub), so a local user with that uid could modify the app run
+  by everyone. They now belong to root with standard 755/644 modes.
+- The .deb ships the MIT licence (`/usr/share/doc/hirameki/copyright`), the
+  changelog and an extended description.
+
+### Changed
+- Maintainer address in the .deb, .rpm and AUR package: bvh@scriptor.pro.
+
 ## [0.3.1] - 2026-12-13
 
 ### Changed

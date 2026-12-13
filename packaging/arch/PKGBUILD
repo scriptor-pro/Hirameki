@@ -1,3 +1,4 @@
+# Maintainer: scriptor-pro <bvh@scriptor.pro>
 pkgname=hirameki
 pkgver=${PKGVER:-0.1.0}
 pkgrel=1

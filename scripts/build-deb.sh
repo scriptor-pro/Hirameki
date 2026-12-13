@@ -47,7 +47,16 @@ install -m 644 "$ROOT_DIR/packaging/deb/hirameki.desktop" \
   "$STAGE_DIR/usr/share/applications/hirameki.desktop"
 cp -a "$ROOT_DIR/assets/icons/hicolor" "$STAGE_DIR/usr/share/icons/"
 
+# Licence and changelog where Debian tools look for them.
+install -Dm644 "$ROOT_DIR/LICENSE" "$STAGE_DIR/usr/share/doc/hirameki/copyright"
+gzip -9n < "$ROOT_DIR/CHANGELOG.md" > "$STAGE_DIR/usr/share/doc/hirameki/changelog.gz"
+
+# Installed files must belong to root with standard modes, whoever builds the
+# package (CI runs as "runner", uid 1001): otherwise that uid could edit the app.
+find "$STAGE_DIR" -type d -exec chmod 755 {} +
+find "$STAGE_DIR/opt" "$STAGE_DIR/usr/share" -type f -exec chmod 644 {} +
+
 mkdir -p "$BUILD_DIR"
-dpkg-deb --build "$STAGE_DIR" "$BUILD_DIR/hirameki_${VERSION}_${ARCH}.deb"
+dpkg-deb --root-owner-group --build "$STAGE_DIR" "$BUILD_DIR/hirameki_${VERSION}_${ARCH}.deb"
 
 echo "Built: $BUILD_DIR/hirameki_${VERSION}_${ARCH}.deb"
