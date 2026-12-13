@@ -5,7 +5,7 @@ All notable changes to Hirameki (named Memo Tori up to 0.2.x) will be documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-12-13
 
 ### Changed
 - The app is renamed **Hirameki** (閃き, a sudden flash of inspiration) everywhere:
@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`HIRAMEKI_LANG`, `HIRAMEKI_DATA_DIR`) and documentation.
 - Packages are now named `hirameki` and replace the former `memo-tori` package
   (.deb `Conflicts`/`Replaces`, .rpm `Obsoletes`, AUR `replaces`).
+- Releases ship a .deb and a .rpm (the AppImage is no longer built); the .rpm
+  now depends on `webkit2gtk4.1` and no longer tries to build a debuginfo package.
+- Project page at https://scriptor-pro.github.io/Hirameki/, published by GitHub Actions.
 - Typography: B612 for the interface, Literata for the ideas, bundled with the app
   (subset WOFF2, French narrow no-break space added).
 - Colour palette "washi, sumi, ai": warm off-white paper, ink-black text, indigo for

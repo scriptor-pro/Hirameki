@@ -1,3 +1,6 @@
+# Python app, nothing compiled: no debuginfo package.
+%global debug_package %{nil}
+
 Name:           hirameki
 Version:        @VERSION@
 Release:        1%{?dist}
@@ -15,7 +18,7 @@ BuildRequires:  python3-pip
 Requires:       python3
 Requires:       python3-gobject
 Requires:       gtk3
-Requires:       webkit2gtk4.0
+Requires:       webkit2gtk4.1
 
 # Renamed from memo-tori in 0.3.0.
 Obsoletes:      memo-tori < 0.3.0
