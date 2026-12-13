@@ -1,6 +1,6 @@
 # Pre-Commit Hooks Guide
 
-This guide explains how to use pre-commit hooks in Memo Tori to automatically run tests before committing code.
+This guide explains how to use pre-commit hooks in Hirameki to automatically run tests before committing code.
 
 ## What Are Pre-Commit Hooks?
 
@@ -154,7 +154,7 @@ When cloning the repository, run:
 
 ```bash
 git clone <repository>
-cd memo-tori
+cd hirameki
 pip install -r requirements-dev.txt
 bash scripts/install-pre-commit-hook.sh
 ```

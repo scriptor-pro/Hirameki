@@ -1,7 +1,7 @@
-# Memo Tori — agent.md
+# Hirameki — agent.md
 
 ## Mission
-Créer une application Linux desktop nommée **Memo Tori**.
+Créer une application Linux desktop nommée **Hirameki**.
 Son unique objectif est de permettre à un utilisateur :
 1) d’entrer une idée
 2) de la stocker localement

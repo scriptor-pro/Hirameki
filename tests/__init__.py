@@ -1,3 +1,3 @@
 """
-Test suite for Memo Tori
+Test suite for Hirameki
 """

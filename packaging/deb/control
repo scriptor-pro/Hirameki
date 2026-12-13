@@ -1,8 +1,10 @@
-Package: memo-tori
+Package: hirameki
 Version: __VERSION__
 Section: utils
 Priority: optional
 Architecture: __ARCH__
-Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.0
-Maintainer: Memo Tori <devnull@localhost>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1
+Conflicts: memo-tori
+Replaces: memo-tori
+Maintainer: Hirameki <devnull@localhost>
 Description: Tiny desktop app to capture a single idea

@@ -1,8 +1,8 @@
-# Memo Tori
+# Hirameki
 
 **Version:** see `VERSION` | **Releases:** see GitHub Releases
 
-Memo Tori is a tiny desktop app to capture a single idea and store it locally as plain text.
+Hirameki is a tiny desktop app to capture a single idea and store it locally as plain text.
 
 **Available in English and French** | **Universal keyboard shortcuts** | **Cross-platform**
 
@@ -10,7 +10,7 @@ Memo Tori is a tiny desktop app to capture a single idea and store it locally as
 
 Download installers/packages from GitHub Releases:
 
-- https://github.com/scriptor-pro/memo-tori/releases/latest
+- https://github.com/scriptor-pro/Hirameki/releases/latest
 
 Local builds (from source):
 
@@ -41,7 +41,7 @@ Docs:
 
 **1. Install:**
 ```bash
-sudo dpkg -i memo-tori_<version>_amd64.deb
+sudo dpkg -i hirameki_<version>_amd64.deb
 sudo apt-get install -f
 ```
 
@@ -50,7 +50,7 @@ sudo apt-get install -f
 bash scripts/setup-keyboard-shortcut.sh
 ```
 
-**3. Launch:** Press **Super+M** or search for "Memo Tori" in your app launcher!
+**3. Launch:** Press **Super+M** or search for "Hirameki" in your app launcher!
 
 **Complete guide:** [QUICKSTART.md](QUICKSTART.md) | [Full documentation](docs/README.md) | [Installation Guide](docs/INSTALLATION_GUIDE.md)
 
@@ -93,7 +93,7 @@ sudo apt install -y python3-venv python3-pip python3-gi gir1.2-gtk-3.0 gir1.2-we
 
 ## Linux compatibility
 
-Memo Tori targets Linux distributions that provide GTK3 + WebKit2 + Python 3.
+Hirameki targets Linux distributions that provide GTK3 + WebKit2 + Python 3.
 
 Known compatible families:
 
@@ -138,14 +138,14 @@ Prerequisites on Windows:
 Build the installer from PowerShell:
 
 ```powershell
-cd C:\path\to\memo-tori
+cd C:\path\to\hirameki
 .\scripts\build-windows-installer.ps1
 ```
 
 Output:
 
 ```
-dist\memo-tori-<version>-setup.exe
+dist\hirameki-<version>-setup.exe
 ```
 
 ## macOS (.app)
@@ -158,14 +158,14 @@ Prerequisites on macOS:
 Build the .app from Terminal:
 
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/build-macos-app.sh
 ```
 
 Output:
 
 ```
-dist/Memo Tori.app
+dist/Hirameki.app
 ```
 
 ## Versioning
@@ -175,7 +175,7 @@ The version is stored in the `VERSION` file at the project root. Set the `VERSIO
 ## Install
 
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 python3 -m venv --system-site-packages .venv
 . .venv/bin/activate
 pip install -r requirements.txt
@@ -190,25 +190,25 @@ If your system `python3` is not Debian's 3.11, use it explicitly:
 ## Run
 
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 . .venv/bin/activate
-python3 memo-tori.py
+python3 hirameki.py
 ```
 
 **Language options:**
-- Auto-detect from system: `python3 memo-tori.py` (default)
-- Force English: `MEMO_TORI_LANG=en python3 memo-tori.py`
-- Force French: `MEMO_TORI_LANG=fr python3 memo-tori.py`
+- Auto-detect from system: `python3 hirameki.py` (default)
+- Force English: `HIRAMEKI_LANG=en python3 hirameki.py`
+- Force French: `HIRAMEKI_LANG=fr python3 hirameki.py`
 
 See [Localization Guide](docs/LOCALIZATION.md) for more details.
 
 ## Desktop integration
 
-To add Memo Tori to your app launcher:
+To add Hirameki to your app launcher:
 
 ```bash
 mkdir -p ~/.local/share/applications
-cp memo-tori.desktop ~/.local/share/applications/
+cp hirameki.desktop ~/.local/share/applications/
 ```
 
 ## Keyboard shortcut (Linux)
@@ -218,7 +218,7 @@ cp memo-tori.desktop ~/.local/share/applications/
 Run the setup script to automatically configure **Super+M** as the keyboard shortcut:
 
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/setup-keyboard-shortcut.sh
 ```
 
@@ -246,9 +246,9 @@ If the automatic setup doesn't work, see the [manual configuration section](docs
 
 Ideas are stored in:
 
-- Linux: `~/.local/share/memo-tori/ideas.txt` (or `$XDG_DATA_HOME/memo-tori/ideas.txt`)
-- macOS: `~/Library/Application Support/memo-tori/ideas.txt`
-- Windows: `%APPDATA%\\memo-tori\\ideas.txt`
+- Linux: `~/.local/share/hirameki/ideas.txt` (or `$XDG_DATA_HOME/hirameki/ideas.txt`)
+- macOS: `~/Library/Application Support/hirameki/ideas.txt`
+- Windows: `%APPDATA%\\hirameki\\ideas.txt`
 
 using plain text blocks separated by a line containing:
 
@@ -266,11 +266,11 @@ Second idea text
 
 The 300-character preview is only visual. The full text is stored.
 
-To override the storage location, set `MEMO_TORI_DATA_DIR` before launch.
+To override the storage location, set `HIRAMEKI_DATA_DIR` before launch.
 
 ## Project structure
 
-- `memo-tori.py` - Python entrypoint and storage logic
+- `hirameki.py` - Python entrypoint and storage logic
 - `web/index.html` - UI markup
 - `web/style.css` - UI styles
 - `web/app.js` - UI logic
@@ -279,3 +279,8 @@ To override the storage location, set `MEMO_TORI_DATA_DIR` before launch.
 ## License
 
 MIT
+
+The bundled typefaces B612 (© The B612 Project Authors), Literata (© The Literata
+Project Authors) and Noto Serif JP (© Adobe) are licensed under the SIL Open Font
+License 1.1, subset and with a narrow no-break space added to Literata — see
+`web/fonts/LICENSE.txt`.

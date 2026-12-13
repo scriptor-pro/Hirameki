@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-13T11:38:32.151Z",
+        "reason": "Skip link: white on indigo #27457a is 9.47:1; it sits off-screen (top:-100px) until focused, which the checker misreads."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-13T11:38:32.183Z",
+        "reason": "Deliberate washi-sumi-ai palette chosen by the owner after comparing beige, washi and neutral white mock-ups; all 21 colour pairs verified WCAG 2.2 AA."
+      }
+    ]
+  }
+}

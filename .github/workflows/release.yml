@@ -32,8 +32,7 @@ jobs:
             gir1.2-webkit2-4.0 \
             dpkg-dev \
             fakeroot \
-            wget \
-            libfuse2
+            rpm
       
       - name: Get version from tag
         id: get_version
@@ -56,38 +55,33 @@ jobs:
         run: |
           bash scripts/build-deb.sh
 
-      - name: Build AppImage
+      - name: Build .rpm package
         run: |
-          bash scripts/build-appimage.sh
+          bash scripts/build-rpm.sh
+          cp dist/rpm/RPMS/x86_64/hirameki-${{ steps.get_version.outputs.version }}-*.x86_64.rpm dist/
       
       - name: Verify package was built
         run: |
           VERSION="${{ steps.get_version.outputs.version }}"
-          DEB_FILE="dist/memo-tori_${VERSION}_amd64.deb"
+          DEB_FILE="dist/hirameki_${VERSION}_amd64.deb"
           if [ ! -f "$DEB_FILE" ]; then
             echo "Error: Package not found: $DEB_FILE"
             exit 1
           fi
           ls -lh "$DEB_FILE"
 
-      - name: Verify AppImage was built
+      - name: Verify .rpm was built
         run: |
           VERSION="${{ steps.get_version.outputs.version }}"
-          APPIMAGE_FILE="dist/memo-tori-${VERSION}-x86_64.AppImage"
-          if [ ! -f "$APPIMAGE_FILE" ]; then
-            echo "Error: AppImage not found: $APPIMAGE_FILE"
-            exit 1
-          fi
-          ls -lh "$APPIMAGE_FILE"
+          ls -lh dist/hirameki-${VERSION}-*.x86_64.rpm
       
       - name: Generate checksums
         run: |
           VERSION="${{ steps.get_version.outputs.version }}"
-          DEB_FILE="memo-tori_${VERSION}_amd64.deb"
-          APPIMAGE_FILE="memo-tori-${VERSION}-x86_64.AppImage"
+          DEB_FILE="hirameki_${VERSION}_amd64.deb"
           cd dist
-          sha256sum "$DEB_FILE" "$APPIMAGE_FILE" > "checksums_${VERSION}.txt"
-          md5sum "$DEB_FILE" "$APPIMAGE_FILE" >> "checksums_${VERSION}.txt"
+          RPM_FILE="$(ls hirameki-${VERSION}-*.x86_64.rpm)"
+          sha256sum "$DEB_FILE" "$RPM_FILE" > "checksums_${VERSION}.txt"
           cat "checksums_${VERSION}.txt"
       
       - name: Extract release notes
@@ -112,7 +106,7 @@ jobs:
           if [ -f "$RELEASE_NOTES_FILE" ]; then
             TITLE=$(grep -m 1 "^# " "$RELEASE_NOTES_FILE" | sed 's/^# //')
           else
-            TITLE="Memo Tori v${VERSION}"
+            TITLE="Hirameki v${VERSION}"
           fi
           
           echo "title=$TITLE" >> $GITHUB_OUTPUT
@@ -123,8 +117,8 @@ jobs:
           name: ${{ steps.release_notes.outputs.title }}
           body_path: release_notes_body.md
           files: |
-            dist/memo-tori_${{ steps.get_version.outputs.version }}_amd64.deb
-            dist/memo-tori-${{ steps.get_version.outputs.version }}-x86_64.AppImage
+            dist/hirameki_${{ steps.get_version.outputs.version }}_amd64.deb
+            dist/hirameki-${{ steps.get_version.outputs.version }}-*.x86_64.rpm
             dist/checksums_${{ steps.get_version.outputs.version }}.txt
           draft: false
           prerelease: false
@@ -134,9 +128,9 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: memo-tori-${{ steps.get_version.outputs.version }}
+          name: hirameki-${{ steps.get_version.outputs.version }}
           path: |
-            dist/memo-tori_${{ steps.get_version.outputs.version }}_amd64.deb
-            dist/memo-tori-${{ steps.get_version.outputs.version }}-x86_64.AppImage
+            dist/hirameki_${{ steps.get_version.outputs.version }}_amd64.deb
+            dist/hirameki-${{ steps.get_version.outputs.version }}-*.x86_64.rpm
             dist/checksums_${{ steps.get_version.outputs.version }}.txt
           retention-days: 90

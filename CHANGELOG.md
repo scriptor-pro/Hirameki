@@ -1,9 +1,38 @@
 # Changelog
 
-All notable changes to Memo Tori will be documented in this file.
+All notable changes to Hirameki (named Memo Tori up to 0.2.x) will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.3.0] - 2026-12-13
+
+### Changed
+- The app is renamed **Hirameki** (閃き, a sudden flash of inspiration) everywhere:
+  packages, launcher, script (`hirameki.py`), data folder, environment variables
+  (`HIRAMEKI_LANG`, `HIRAMEKI_DATA_DIR`) and documentation.
+- Packages are now named `hirameki` and replace the former `memo-tori` package
+  (.deb `Conflicts`/`Replaces`, .rpm `Obsoletes`, AUR `replaces`).
+- Releases ship a .deb and a .rpm (the AppImage is no longer built); the .rpm
+  now depends on `webkit2gtk4.1` and no longer tries to build a debuginfo package.
+- Project page at https://scriptor-pro.github.io/Hirameki/, published by GitHub Actions.
+- Typography: B612 for the interface, Literata for the ideas, bundled with the app
+  (subset WOFF2, French narrow no-break space added).
+- Colour palette "washi, sumi, ai": warm off-white paper, ink-black text, indigo for
+  every action and focus ring, vermilion only for the spark and 閃き; all 21 colour
+  pairs drawn by the interface meet WCAG 2.2 AA.
+- Writing view: the prompt "Je viens d’avoir l’idée suivante :" stays visible inside
+  the white sheet; the shortcut keys sit in the Save button; links under the button.
+- Ideas list: hand-drawn, higher-contrast delete checkbox with a trash icon,
+  aligned on each idea's first line; sparkle icon on "Nouvelle idée".
+- Header shows the name and its definition.
+
+### Added
+- Ideas saved under the old name are moved to the new data folder on first launch
+  (the old folder keeps being used if the move fails, so no idea goes missing).
+
+### Removed
+- The `textarea_placeholder` translation key (replaced by the visible label `textarea_label`).
 
 ## [0.2.0] - 2026-02-08
 

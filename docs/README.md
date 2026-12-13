@@ -1,6 +1,6 @@
-# Memo Tori Documentation
+# Hirameki Documentation
 
-Welcome to the Memo Tori documentation! This directory contains guides and reference materials for using Memo Tori effectively.
+Welcome to the Hirameki documentation! This directory contains guides and reference materials for using Hirameki effectively.
 
 ## 📚 Documentation Index
 
@@ -47,10 +47,10 @@ Welcome to the Memo Tori documentation! This directory contains guides and refer
 2. **Set up the application** (see [main README](../README.md#install))
 3. **Configure keyboard shortcut**:
    ```bash
-   cd /path/to/memo-tori
+   cd /path/to/hirameki
    bash scripts/setup-keyboard-shortcut.sh
    ```
-4. **Start using**: Press **Super+M** to launch Memo Tori!
+4. **Start using**: Press **Super+M** to launch Hirameki!
 
 ## 🎯 Quick Links
 
@@ -73,7 +73,7 @@ Welcome to the Memo Tori documentation! This directory contains guides and refer
 
 | Task | Documentation |
 |------|--------------|
-| Installing Memo Tori | [Installation Guide](INSTALLATION_GUIDE.md) |
+| Installing Hirameki | [Installation Guide](INSTALLATION_GUIDE.md) |
 | Setting up keyboard shortcut | [Keyboard Shortcuts Guide](KEYBOARD_SHORTCUTS.md#quick-setup) |
 | Changing language (EN/FR) | [Localization Guide](LOCALIZATION.md) |
 | Troubleshooting installation | [Installation Guide - Troubleshooting](INSTALLATION_GUIDE.md#troubleshooting-installation-issues) |
@@ -81,13 +81,13 @@ Welcome to the Memo Tori documentation! This directory contains guides and refer
 | Troubleshooting language issues | [Localization Guide - Troubleshooting](LOCALIZATION.md#troubleshooting) |
 | Manual DE configuration | [Manual Configuration](KEYBOARD_SHORTCUTS.md#manual-configuration) |
 | Changing the default shortcut | [Advanced Topics](KEYBOARD_SHORTCUTS.md#changing-the-shortcut-key) |
-| Updating Memo Tori | [Installation Guide - Updating](INSTALLATION_GUIDE.md#updating-memo-tori) |
-| Uninstalling Memo Tori | [Installation Guide - Uninstallation](INSTALLATION_GUIDE.md#uninstallation) |
+| Updating Hirameki | [Installation Guide - Updating](INSTALLATION_GUIDE.md#updating-hirameki) |
+| Uninstalling Hirameki | [Installation Guide - Uninstallation](INSTALLATION_GUIDE.md#uninstallation) |
 | Building packages | [Packaging directories](../packaging/) |
 
 ### Quick Answers
 
-**Q: What keyboard shortcut does Memo Tori use?**  
+**Q: What keyboard shortcut does Hirameki use?**  
 A: **Super+M** (Windows key + M) by default.
 
 **Q: Which desktop environments are supported?**  
@@ -102,11 +102,11 @@ A: Check the [troubleshooting guide](KEYBOARD_SHORTCUTS.md#troubleshooting) or u
 **Q: Where is my data stored?**  
 A: See the [data format section](../README.md#data-format) in the main README.
 
-**Q: Can I use Memo Tori in English or French?**  
+**Q: Can I use Hirameki in English or French?**  
 A: Yes! Both languages are supported. See the [Localization Guide](LOCALIZATION.md) for details.
 
 **Q: How do I change the language?**  
-A: The app auto-detects from your system locale. To force a language, set `MEMO_TORI_LANG=en` or `MEMO_TORI_LANG=fr`. See [Localization Guide](LOCALIZATION.md).
+A: The app auto-detects from your system locale. To force a language, set `HIRAMEKI_LANG=en` or `HIRAMEKI_LANG=fr`. See [Localization Guide](LOCALIZATION.md).
 
 ## 📖 Documentation Conventions
 
@@ -121,7 +121,7 @@ A: The app auto-detects from your system locale. To force a language, set `MEMO_
 
 ### Path Placeholders
 
-- `/path/to/memo-tori` - Replace with your actual installation directory
+- `/path/to/hirameki` - Replace with your actual installation directory
 - `~/.config/...` - User configuration directory (expands to `/home/username/.config/...`)
 - `$HOME/...` - User home directory
 
@@ -129,7 +129,7 @@ A: The app auto-detects from your system locale. To force a language, set `MEMO_
 
 Commands shown with `$` prefix are meant to be run in a terminal:
 ```bash
-$ cd /path/to/memo-tori
+$ cd /path/to/hirameki
 ```
 
 Commands without prefix are configuration snippets or code examples.
@@ -157,7 +157,7 @@ When updating documentation, ensure:
 
 ## 📝 License
 
-All documentation is released under the same license as Memo Tori (MIT License).
+All documentation is released under the same license as Hirameki (MIT License).
 
 ---
 

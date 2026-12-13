@@ -1,27 +1,77 @@
 /*
  * Hirameki — the app should disappear behind the act of writing (agent.md).
- * One typeface, one accent colour, no decorative motion.
+ * Two typefaces: B612 speaks for the app, Literata carries the ideas.
+ * One accent colour, no decorative motion.
  * Contrast ratios are noted next to each text colour (WCAG 2.2 AA).
  */
 
-:root {
-  --bg: #f3efe7;
-  --paper: #fffdf8;
-  --ink: #1c1a16;          /* 16.6:1 on --paper */
-  --muted: #5f5646;        /* 6.9:1 on --paper */
-  --placeholder: #6e6556;  /* 5.5:1 on --paper */
-  --edge: #b9a481;         /* field border, 2.3:1 — reinforced on focus */
-  --edge-strong: #8a7a5c;  /* 4.1:1 on --paper: input boundary (1.4.11) */
-  --accent: #0f5f53;       /* 7.4:1 on --paper, white text on it 7.6:1 */
-  --accent-strong: #0a4a40;
-  --accent-soft: #e3efec;
-  --success: #1d5e2a;      /* 7.2:1 on --paper */
-  --danger: #9f1c22;       /* 7.4:1 on --paper */
-  --disabled-bg: #e4ded2;
-  --disabled-ink: #5f5646; /* 5.6:1 on --disabled-bg */
+/* Bundled so every install gets the same type. Built by scripts/build-fonts.py. */
+@font-face {
+  font-family: "B612";
+  src: url("fonts/B612-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
 
-  --font: "Luciole", "Atkinson Hyperlegible Next", "Atkinson Hyperlegible",
-    "Source Sans 3", "Noto Sans", system-ui, sans-serif;
+@font-face {
+  font-family: "B612";
+  src: url("fonts/B612-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* B612 has no narrow no-break space (U+202F, French « ; : ? ! »):
+   borrow Literata's for that one character. */
+@font-face {
+  font-family: "B612";
+  src: url("fonts/Literata-Regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+202F;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("fonts/Literata-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* 閃き in the tagline: Noto Serif JP reduced to those two characters.
+   Own family name, applied explicitly: a unicode-range face merged into
+   B612 was not picked up by Chromium. */
+@font-face {
+  font-family: "Hirameki JP";
+  src: url("fonts/NotoSerifJP-hirameki.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* Washi (paper), sumi (ink), ai (indigo) for actions, shu (vermilion)
+     only for the spark — never for an action, so it can't be read as delete. */
+  --bg: #f6f4ef;           /* washi */
+  --paper: #fbfaf7;
+  --ink: #1d1c1a;          /* sumi — 15.5:1 on --bg, 17:1 on white */
+  --muted: #5c5852;        /* 6.4:1 on --bg, 7.1:1 on white */
+  --edge: #cfc9bf;         /* decorative separators only */
+  --edge-strong: #8b867e;  /* 3.3:1 on --bg: field and checkbox boundary (1.4.11) */
+  --accent: #27457a;       /* ai — 8.6:1 on --bg, white text on it 9.5:1 */
+  --accent-strong: #1c3460;
+  --accent-soft: #e6ebf4;  /* accent text on it 7.9:1 */
+  --spark: #c03a2b;        /* shu — 4.9:1 on --bg */
+  --success: #1d5e2a;      /* 7.1:1 on --bg */
+  --danger: #9f1c22;       /* 7.2:1 on --bg */
+
+  --font: "B612", system-ui, sans-serif;
+  /* Ideas' text. Literata's x-height (0.507 em) is smaller than B612's
+     (0.550 em): sizes are scaled x1.085 so both look the same size. */
+  --font-text: "Literata", Georgia, serif;
   --radius: 12px;
 }
 
@@ -57,12 +107,32 @@ body {
   gap: 12px;
 }
 
+/* The name and its definition speak in the app's voice (B612): the name
+   bold in full ink, the definition a muted caption a step below body. */
 .brand h1 {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--muted);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted); /* 6.4:1 on --bg */
+}
+
+.tagline [lang="ja"] {
+  font-family: "Hirameki JP", var(--font);
+  color: var(--spark);
+}
+
+/* The spark is the one touch of vermilion in the interface. */
+#show-form .icon {
+  color: var(--spark);
 }
 
 .panel {
@@ -74,6 +144,14 @@ body {
   border: 1px solid var(--edge);
   border-radius: var(--radius);
   padding: 16px;
+}
+
+/* No card around the views: the textarea is the page, rules separate ideas. */
+#form-view,
+#list-view {
+  background: none;
+  border: none;
+  padding: 0;
 }
 
 .hidden {
@@ -94,62 +172,78 @@ body {
 
 /* ---------- Writing ---------- */
 
-textarea {
+/* The white sheet: holds the prompt and the textarea, carries the border
+   and the focus ring so the prompt sits inside the writing area. */
+.field {
   flex: 1;
-  min-height: 160px;
-  width: 100%;
-  resize: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--edge-strong);
   border-radius: 10px;
   padding: 14px 16px;
   background: #ffffff;
+  cursor: text;
+}
+
+/* Outline drawn over the border: one 2px line instead of border + ring. */
+.field:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* Stays visible while typing (a placeholder would vanish): it opens the
+   sentence the idea completes, so it speaks in the ideas' voice. */
+.prompt {
+  display: block;
+  margin: 0 0 4px;
+  font-family: var(--font-text);
+  font-size: 1.085rem; /* 1rem x1.085, Literata's x-height correction */
+  color: var(--muted); /* 7.1:1 on white */
+}
+
+textarea {
+  flex: 1;
+  min-height: 120px;
+  width: 100%;
+  resize: none;
+  border: none;
+  padding: 0;
+  background: transparent;
   color: var(--ink);
-  font-family: var(--font);
-  font-size: 1.0625rem;
+  font-family: var(--font-text);
+  font-size: 1.15rem; /* 1.0625rem x1.085 */
   line-height: 1.6;
-  /* Comfortable line length for prose. */
-  max-width: 100%;
 }
 
-textarea::placeholder {
-  color: var(--placeholder);
-  opacity: 1;
-}
-
-textarea:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 1px;
-  border-color: var(--accent);
+/* The ring is on .field (focus-within). */
+textarea:focus {
+  outline: none;
 }
 
 .toolbar {
   margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px 16px;
 }
 
+/* Link under the button, as agent.md asks. */
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .meta {
   display: flex;
   align-items: center;
+  min-height: 44px; /* centred on the button row */
   gap: 12px;
   color: var(--muted);
   font-size: 0.9375rem;
-}
-
-.hint {
-  font-family: var(--font);
-  font-size: 0.9375rem;
-  color: var(--muted);
 }
 
 .counter {
@@ -163,15 +257,9 @@ textarea:focus-visible {
 
 .status {
   color: var(--success);
-  font-weight: 700;
 }
 
 .status:empty {
-  display: none;
-}
-
-/* The confirmation takes the hint's place so the toolbar doesn't reflow. */
-.status:not(:empty) ~ .hint {
   display: none;
 }
 
@@ -188,6 +276,10 @@ textarea:focus-visible {
 /* ---------- Buttons ---------- */
 
 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   font-family: var(--font);
   font-size: 1rem;
   font-weight: 700;
@@ -201,8 +293,32 @@ button {
   cursor: pointer;
 }
 
+/* Shortcut keys inside the submit button: drawn in the button's own colour
+   so they follow the enabled (white) and disabled (green) states. */
+.keys kbd {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 5px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+.keys {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
 button:hover:not(:disabled) {
   background: var(--accent-strong);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 button:focus-visible {
@@ -210,16 +326,25 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+/* Waiting, not broken: same green identity, dashed like an empty slot.
+   Text 7.9:1 on --accent-soft; dashed edge 8.6:1 on --bg. */
 button:disabled {
-  background: var(--disabled-bg);
-  color: var(--disabled-ink);
-  cursor: not-allowed;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px dashed var(--accent);
+  cursor: default;
 }
 
 .secondary {
   background: var(--paper);
   color: var(--accent);
   border-color: var(--edge-strong);
+}
+
+/* Arrow buttons: the arrow sits next to its word. */
+.secondary,
+.link {
+  gap: 6px;
 }
 
 .secondary:hover:not(:disabled) {
@@ -229,10 +354,14 @@ button:disabled {
 /* "Consulter" is a navigation link per agent.md, styled as such. */
 .link {
   min-height: 44px;
-  padding: 10px 4px;
+  padding: 10px 0;
   background: none;
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 400;
+}
+
+/* Underline the words only, not the arrow next to them. */
+.link > [data-i18n-text] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -240,6 +369,9 @@ button:disabled {
 .link:hover:not(:disabled) {
   background: none;
   color: var(--accent-strong);
+}
+
+.link:hover:not(:disabled) > [data-i18n-text] {
   text-decoration-thickness: 2px;
 }
 
@@ -287,6 +419,8 @@ button:disabled {
 .idea-card p {
   flex: 1;
   margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.085rem; /* 1rem x1.085 */
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.55;
@@ -298,17 +432,36 @@ button:disabled {
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  /* Centre the 44px target on the idea's first line (1.085rem x 1.55 line-height). */
+  margin-top: calc((1.085rem * 1.55 - 44px) / 2);
   padding: 0 4px;
   color: var(--muted);
+  font-size: 0.875rem;
   cursor: pointer;
 }
 
+/* Drawn by hand: WebKitGTK's native unchecked box is ~1.8:1, below 1.4.11. */
 .idea-card input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--danger);
+  border: 2px solid var(--edge-strong); /* 4.1:1 on --paper */
+  border-radius: 4px;
+  background: var(--paper) center / 14px no-repeat;
   cursor: pointer;
+}
+
+.idea-card label:hover input[type="checkbox"] {
+  border-color: var(--danger);
+}
+
+.idea-card input[type="checkbox"]:checked {
+  border-color: var(--danger);
+  background-color: var(--danger);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .idea-card input[type="checkbox"]:focus-visible {
@@ -324,6 +477,10 @@ button:disabled {
 /* ---------- Preferences ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+
   .status {
     animation: statusIn 160ms ease-out;
   }
@@ -340,14 +497,20 @@ button:disabled {
 
 @media (forced-colors: active) {
   button,
-  textarea,
+  .field,
   .panel {
     border: 1px solid CanvasText;
   }
 
   button:focus-visible,
-  textarea:focus-visible {
+  .field:focus-within {
     outline: 3px solid Highlight;
+  }
+
+  /* Forced colours would erase the hand-drawn check: use the native box. */
+  .idea-card input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
   }
 }
 

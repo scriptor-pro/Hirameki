@@ -1,9 +1,9 @@
 """
-Internationalization (i18n) module for Hirameki (Memo Tori).
+Internationalization (i18n) module for Hirameki.
 
 Supports English (en) and French (fr) locales.
 Language is determined by:
-1. MEMO_TORI_LANG environment variable (e.g., 'en' or 'fr')
+1. HIRAMEKI_LANG environment variable (e.g., 'en' or 'fr')
 2. System locale (e.g., fr_FR -> 'fr', en_US -> 'en')
 3. Default fallback to English
 """
@@ -22,12 +22,12 @@ TRANSLATIONS = {
         "window_title": "Hirameki",
 
         # Form view
-        "textarea_label": "Your idea",
-        "textarea_placeholder": "Your idea:",
+        "textarea_label": "I just had this idea:",
         "counter_format": "{count} / {max}",
         "submit_button": "Save",
         "show_list_button": "See my ideas",
-        "shortcut_hint": "Ctrl+Enter to save",
+        "shortcut_keys": "Ctrl+Enter",
+        "tagline": "— a sudden flash of inspiration",
         "saved_message": "Idea saved.",
         "form_error": "Unable to save this idea.",
 
@@ -46,12 +46,12 @@ TRANSLATIONS = {
         "window_title": "Hirameki",
 
         # Form view (French typography: narrow no-break space before : and ?)
-        "textarea_label": "Ton idée",
-        "textarea_placeholder": "Ton idée\u202f:",
+        "textarea_label": "Je viens d’avoir l’idée suivante\u202f:",
         "counter_format": "{count} / {max}",
         "submit_button": "Enregistrer",
         "show_list_button": "Consulter mes idées",
-        "shortcut_hint": "Ctrl+Entrée pour enregistrer",
+        "shortcut_keys": "Ctrl+Entrée",
+        "tagline": "— l’éclair d’une idée soudaine",
         "saved_message": "Idée enregistrée.",
         "form_error": "Impossible d'enregistrer cette idée.",
 
@@ -76,7 +76,7 @@ def detect_language():
         str: Language code ('en' or 'fr')
     """
     # Check environment variable first
-    env_lang = os.environ.get("MEMO_TORI_LANG", "").lower().strip()
+    env_lang = os.environ.get("HIRAMEKI_LANG", "").lower().strip()
     if env_lang in LANGUAGES:
         return env_lang
     

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install pre-commit hook for Memo Tori
+# Install pre-commit hook for Hirameki
 # This script creates a git hook that runs tests before allowing commits
 
 set -e
@@ -26,7 +26,7 @@ mkdir -p "$PROJECT_ROOT/.git/hooks"
 # Create the pre-commit hook
 cat > "$HOOK_FILE" << 'EOF'
 #!/bin/bash
-# Pre-commit hook for Memo Tori
+# Pre-commit hook for Hirameki
 # Automatically runs tests before allowing a commit
 
 echo ""

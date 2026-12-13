@@ -1,6 +1,6 @@
-# Memo Tori Installation & Setup Guide
+# Hirameki Installation & Setup Guide
 
-Complete step-by-step guide for installing Memo Tori and setting up the keyboard shortcut.
+Complete step-by-step guide for installing Hirameki and setting up the keyboard shortcut.
 
 ---
 
@@ -44,7 +44,7 @@ cd ~/Documents/Projects
 
 **Step 2: Create Python virtual environment**
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 python3 -m venv --system-site-packages .venv
 ```
 
@@ -65,47 +65,47 @@ pip install -r requirements.txt
 
 **Step 5: Test the installation**
 ```bash
-python3 memo-tori.py
+python3 hirameki.py
 ```
 
-You should see the Memo Tori window open. If it works, close it and proceed to desktop integration.
+You should see the Hirameki window open. If it works, close it and proceed to desktop integration.
 
 ### Method 2: Install from .deb Package (Recommended for Debian/Ubuntu)
 
 **Step 1: Build the .deb package**
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/build-deb.sh
 ```
 
 **Step 2: Install the package**
 ```bash
-sudo dpkg -i memo-tori_*.deb
+sudo dpkg -i hirameki_*.deb
 sudo apt-get install -f  # Fix any missing dependencies
 ```
 
 **Step 3: Test the installation**
 ```bash
-memo-tori
+hirameki
 ```
 
 ### Method 3: Arch Linux (PKGBUILD)
 
 **Step 1: Build the package**
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/build-arch.sh
 ```
 Note: the build step installs `pywebview` into the package using pip.
 
 **Step 2: Install the package**
 ```bash
-sudo pacman -U dist/arch/memo-tori-*-x86_64.pkg.tar.zst
+sudo pacman -U dist/arch/hirameki-*-x86_64.pkg.tar.zst
 ```
 
 **Step 3: Test the installation**
 ```bash
-memo-tori
+hirameki
 ```
 
 ### Method 4: Windows Installation
@@ -121,13 +121,13 @@ See the [Windows installer section](../README.md#windows-installer) in the main 
 
 **Build the .app:**
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/build-macos-app.sh
 ```
 
 **Output:**
 ```
-dist/Memo Tori.app
+dist/Hirameki.app
 ```
 
 ---
@@ -139,7 +139,7 @@ dist/Memo Tori.app
 **If running from source:**
 ```bash
 mkdir -p ~/.local/share/applications
-cp /path/to/memo-tori/memo-tori.desktop ~/.local/share/applications/
+cp /path/to/hirameki/hirameki.desktop ~/.local/share/applications/
 ```
 
 **If installed from .deb:**
@@ -147,7 +147,7 @@ The desktop file is automatically installed to `/usr/share/applications/`.
 
 **Verify it appears in your app launcher:**
 - Open your application menu
-- Search for "Memo Tori"
+- Search for "Hirameki"
 - You should see the icon and be able to launch it
 
 ---
@@ -158,7 +158,7 @@ The desktop file is automatically installed to `/usr/share/applications/`.
 
 **Run the setup script:**
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/setup-keyboard-shortcut.sh
 ```
 
@@ -170,11 +170,11 @@ bash scripts/setup-keyboard-shortcut.sh
 **Expected output:**
 ```
 ==================================
-Memo Tori Keyboard Shortcut Setup
+Hirameki Keyboard Shortcut Setup
 ==================================
 
 Shortcut: Super+M
-Command: gtk-launch memo-tori
+Command: gtk-launch hirameki
 
 Detected Desktop Environment: xfce
 
@@ -183,14 +183,14 @@ Creating new shortcut...
 ✓ XFCE keyboard shortcut configured successfully!
 
 ==================================
-Setup complete! Press Super+M to launch Memo Tori.
+Setup complete! Press Super+M to launch Hirameki.
 ==================================
 ```
 
 ### Verify the Shortcut
 
 1. Press **Super+M** (Windows/Command key + M)
-2. Memo Tori should open immediately
+2. Hirameki should open immediately
 3. If it doesn't work, see the [troubleshooting guide](KEYBOARD_SHORTCUTS.md#troubleshooting)
 
 ### Manual Setup
@@ -203,8 +203,8 @@ If the automatic setup doesn't work for your desktop environment, see the [manua
 
 After installation, verify everything is working:
 
-- [ ] **Application launches**: Can you start Memo Tori from the command line?
-- [ ] **Desktop integration**: Does Memo Tori appear in your application menu?
+- [ ] **Application launches**: Can you start Hirameki from the command line?
+- [ ] **Desktop integration**: Does Hirameki appear in your application menu?
 - [ ] **Keyboard shortcut**: Does Super+M launch the application?
 - [ ] **Save functionality**: Can you save an idea?
 - [ ] **View functionality**: Can you view saved ideas?
@@ -215,27 +215,27 @@ After installation, verify everything is working:
 
 ## 🗂️ Data Storage Location
 
-Memo Tori stores your ideas in plain text format:
+Hirameki stores your ideas in plain text format:
 
 **Linux:**
 ```
-~/.local/share/memo-tori/ideas.txt
+~/.local/share/hirameki/ideas.txt
 ```
 
 **macOS:**
 ```
-~/Library/Application Support/memo-tori/ideas.txt
+~/Library/Application Support/hirameki/ideas.txt
 ```
 
 **Windows:**
 ```
-%APPDATA%\memo-tori\ideas.txt
+%APPDATA%\hirameki\ideas.txt
 ```
 
 **Custom location:**
-Set the `MEMO_TORI_DATA_DIR` environment variable before launching:
+Set the `HIRAMEKI_DATA_DIR` environment variable before launching:
 ```bash
-export MEMO_TORI_DATA_DIR=/custom/path
+export HIRAMEKI_DATA_DIR=/custom/path
 ```
 
 ---
@@ -246,20 +246,20 @@ export MEMO_TORI_DATA_DIR=/custom/path
 
 **Temporary (one session):**
 ```bash
-export MEMO_TORI_DATA_DIR=~/Documents/my-ideas
-python3 memo-tori.py
+export HIRAMEKI_DATA_DIR=~/Documents/my-ideas
+python3 hirameki.py
 ```
 
 **Permanent (add to ~/.bashrc or ~/.zshrc):**
 ```bash
-echo 'export MEMO_TORI_DATA_DIR=~/Documents/my-ideas' >> ~/.bashrc
+echo 'export HIRAMEKI_DATA_DIR=~/Documents/my-ideas' >> ~/.bashrc
 source ~/.bashrc
 ```
 
 ### Customizing the Desktop Entry
 
-Edit `~/.local/share/applications/memo-tori.desktop` to customize:
-- **Name**: Change "Memo Tori" to your preference
+Edit `~/.local/share/applications/hirameki.desktop` to customize:
+- **Name**: Change "Hirameki" to your preference
 - **Icon**: Point to a custom icon file
 - **Exec**: Add custom startup options or environment variables
 
@@ -269,7 +269,7 @@ Example with custom data directory:
 Type=Application
 Name=My Ideas
 Comment=Capture ideas quickly
-Exec=env MEMO_TORI_DATA_DIR=/home/user/my-ideas /path/to/.venv/bin/python3 /path/to/memo-tori.py
+Exec=env HIRAMEKI_DATA_DIR=/home/user/my-ideas /path/to/.venv/bin/python3 /path/to/hirameki.py
 Icon=/path/to/custom-icon.png
 Terminal=false
 Categories=Utility;
@@ -277,13 +277,13 @@ Categories=Utility;
 
 ---
 
-## 🔄 Updating Memo Tori
+## 🔄 Updating Hirameki
 
 ### From Source
 
 **Step 1: Pull latest changes** (if using git)
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 git pull
 ```
 
@@ -295,7 +295,7 @@ pip install --upgrade -r requirements.txt
 
 **Step 3: Update desktop integration**
 ```bash
-cp memo-tori.desktop ~/.local/share/applications/
+cp hirameki.desktop ~/.local/share/applications/
 ```
 
 **Step 4: Update keyboard shortcut** (if command changed)
@@ -307,13 +307,13 @@ bash scripts/setup-keyboard-shortcut.sh
 
 **Step 1: Build new package**
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/build-deb.sh
 ```
 
 **Step 2: Install the update**
 ```bash
-sudo dpkg -i memo-tori_*.deb
+sudo dpkg -i hirameki_*.deb
 ```
 
 ---
@@ -324,7 +324,7 @@ sudo dpkg -i memo-tori_*.deb
 
 **Step 1: Remove desktop integration**
 ```bash
-rm ~/.local/share/applications/memo-tori.desktop
+rm ~/.local/share/applications/hirameki.desktop
 ```
 
 **Step 2: Remove keyboard shortcut**
@@ -333,12 +333,12 @@ See the [removing shortcuts section](KEYBOARD_SHORTCUTS.md#removing-the-shortcut
 
 **Step 3: Remove application files**
 ```bash
-rm -rf /path/to/memo-tori
+rm -rf /path/to/hirameki
 ```
 
 **Step 4: (Optional) Remove data**
 ```bash
-rm -rf ~/.local/share/memo-tori
+rm -rf ~/.local/share/hirameki
 ```
 
 ⚠️ **Warning**: This deletes all your saved ideas permanently!
@@ -347,13 +347,13 @@ rm -rf ~/.local/share/memo-tori
 
 **Uninstall but keep data:**
 ```bash
-sudo apt remove memo-tori
+sudo apt remove hirameki
 ```
 
 **Uninstall and remove all data:**
 ```bash
-sudo apt purge memo-tori
-rm -rf ~/.local/share/memo-tori
+sudo apt purge hirameki
+rm -rf ~/.local/share/hirameki
 ```
 
 ---
@@ -412,7 +412,7 @@ After successful installation:
 
 1. **Read the [Quick Reference](QUICK_REFERENCE.md)** for handy commands
 2. **Check out [Keyboard Shortcuts Guide](KEYBOARD_SHORTCUTS.md)** for customization options
-3. **Start using Memo Tori** - Press Super+M and capture your first idea!
+3. **Start using Hirameki** - Press Super+M and capture your first idea!
 
 ---
 

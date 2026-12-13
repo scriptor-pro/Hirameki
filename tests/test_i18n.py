@@ -12,31 +12,31 @@ class TestDetectLanguage:
     """Tests for detect_language() function"""
     
     def test_detect_from_env_variable_en(self, monkeypatch):
-        """Should detect English from MEMO_TORI_LANG environment variable"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "en")
+        """Should detect English from HIRAMEKI_LANG environment variable"""
+        monkeypatch.setenv("HIRAMEKI_LANG", "en")
         assert i18n.detect_language() == "en"
     
     def test_detect_from_env_variable_fr(self, monkeypatch):
-        """Should detect French from MEMO_TORI_LANG environment variable"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "fr")
+        """Should detect French from HIRAMEKI_LANG environment variable"""
+        monkeypatch.setenv("HIRAMEKI_LANG", "fr")
         assert i18n.detect_language() == "fr"
     
     def test_detect_from_env_variable_case_insensitive(self, monkeypatch):
         """Should handle case-insensitive environment variable"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "EN")
+        monkeypatch.setenv("HIRAMEKI_LANG", "EN")
         assert i18n.detect_language() == "en"
         
-        monkeypatch.setenv("MEMO_TORI_LANG", "FR")
+        monkeypatch.setenv("HIRAMEKI_LANG", "FR")
         assert i18n.detect_language() == "fr"
     
     def test_detect_from_env_variable_with_whitespace(self, monkeypatch):
         """Should strip whitespace from environment variable"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "  en  ")
+        monkeypatch.setenv("HIRAMEKI_LANG", "  en  ")
         assert i18n.detect_language() == "en"
     
     def test_invalid_env_variable_falls_back_to_default(self, monkeypatch):
         """Should fall back to default when env variable is invalid"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "invalid")
+        monkeypatch.setenv("HIRAMEKI_LANG", "invalid")
         # Should fall back to system locale or default
         result = i18n.detect_language()
         assert result in i18n.LANGUAGES
@@ -44,21 +44,21 @@ class TestDetectLanguage:
     @patch('locale.getdefaultlocale')
     def test_detect_from_system_locale_french(self, mock_locale, monkeypatch):
         """Should detect French from system locale"""
-        monkeypatch.delenv("MEMO_TORI_LANG", raising=False)
+        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
         mock_locale.return_value = ("fr_FR", "UTF-8")
         assert i18n.detect_language() == "fr"
     
     @patch('locale.getdefaultlocale')
     def test_detect_from_system_locale_english(self, mock_locale, monkeypatch):
         """Should detect English from system locale"""
-        monkeypatch.delenv("MEMO_TORI_LANG", raising=False)
+        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
         mock_locale.return_value = ("en_US", "UTF-8")
         assert i18n.detect_language() == "en"
     
     @patch('locale.getdefaultlocale')
     def test_detect_from_system_locale_variants(self, mock_locale, monkeypatch):
         """Should handle various locale variants"""
-        monkeypatch.delenv("MEMO_TORI_LANG", raising=False)
+        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
         
         # French variants
         for loc in ["fr_BE", "fr_CA", "fr_CH"]:
@@ -73,27 +73,27 @@ class TestDetectLanguage:
     @patch('locale.getdefaultlocale')
     def test_unsupported_locale_falls_back_to_default(self, mock_locale, monkeypatch):
         """Should fall back to default for unsupported locales"""
-        monkeypatch.delenv("MEMO_TORI_LANG", raising=False)
+        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
         mock_locale.return_value = ("de_DE", "UTF-8")
         assert i18n.detect_language() == i18n.DEFAULT_LANGUAGE
     
     @patch('locale.getdefaultlocale')
     def test_none_locale_falls_back_to_default(self, mock_locale, monkeypatch):
         """Should fall back to default when locale is None"""
-        monkeypatch.delenv("MEMO_TORI_LANG", raising=False)
+        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
         mock_locale.return_value = (None, None)
         assert i18n.detect_language() == i18n.DEFAULT_LANGUAGE
     
     @patch('locale.getdefaultlocale')
     def test_locale_error_falls_back_to_default(self, mock_locale, monkeypatch):
         """Should fall back to default when locale raises error"""
-        monkeypatch.delenv("MEMO_TORI_LANG", raising=False)
+        monkeypatch.delenv("HIRAMEKI_LANG", raising=False)
         mock_locale.side_effect = ValueError("Locale error")
         assert i18n.detect_language() == i18n.DEFAULT_LANGUAGE
     
     def test_env_variable_takes_precedence_over_locale(self, monkeypatch):
         """Environment variable should take precedence over system locale"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "en")
+        monkeypatch.setenv("HIRAMEKI_LANG", "en")
         with patch('locale.getdefaultlocale', return_value=("fr_FR", "UTF-8")):
             assert i18n.detect_language() == "en"
 
@@ -122,13 +122,13 @@ class TestGetTranslations:
     
     def test_get_translations_none_autodetects(self, monkeypatch):
         """Should auto-detect language when None is passed"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "fr")
+        monkeypatch.setenv("HIRAMEKI_LANG", "fr")
         trans = i18n.get_translations(None)
         assert trans == i18n.TRANSLATIONS["fr"]
     
     def test_get_translations_auto_detect(self, monkeypatch):
         """Should auto-detect when called without arguments"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "en")
+        monkeypatch.setenv("HIRAMEKI_LANG", "en")
         trans = i18n.get_translations()
         assert trans == i18n.TRANSLATIONS["en"]
 
@@ -168,7 +168,7 @@ class TestTranslate:
     
     def test_translate_autodetect_language(self, monkeypatch):
         """Should auto-detect language when not specified"""
-        monkeypatch.setenv("MEMO_TORI_LANG", "fr")
+        monkeypatch.setenv("HIRAMEKI_LANG", "fr")
         result = i18n.translate("submit_button")
         assert result == "Enregistrer"
     
@@ -199,7 +199,7 @@ class TestTranslationCompleteness:
         """Required translation keys should be present"""
         required_keys = [
             "window_title",
-            "textarea_placeholder",
+            "textarea_label",
             "counter_format",
             "submit_button",
             "show_list_button",

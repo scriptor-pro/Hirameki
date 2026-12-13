@@ -1,11 +1,11 @@
-# Memo Tori - Screenshots and Images
+# Hirameki - Screenshots and Images
 
 This folder contains screenshots and visual assets for documentation.
 
 ## Files
 
-- `filet-memo-tori.png` - Application screenshot (31 KB)
-- `2025-12-30_11-29-18-filet-memo-tori.png` - Application screenshot with timestamp (70 KB)
+- `filet-hirameki.png` - Application screenshot (31 KB)
+- `2025-12-30_11-29-18-filet-hirameki.png` - Application screenshot with timestamp (70 KB)
 
 ## Usage
 

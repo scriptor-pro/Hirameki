@@ -1,6 +1,6 @@
 # Localization Guide
 
-Memo Tori supports multiple languages through an environment variable-based localization system.
+Hirameki supports multiple languages through an environment variable-based localization system.
 
 ## Supported Languages
 
@@ -11,7 +11,7 @@ Memo Tori supports multiple languages through an environment variable-based loca
 
 The application automatically detects the language in the following order:
 
-1. **MEMO_TORI_LANG environment variable** - Explicitly set language (e.g., `en` or `fr`)
+1. **HIRAMEKI_LANG environment variable** - Explicitly set language (e.g., `en` or `fr`)
 2. **System locale** - Detected from your operating system (e.g., `fr_FR` → French)
 3. **Default fallback** - English if no language can be detected
 
@@ -23,14 +23,14 @@ Set the language before launching:
 
 **English:**
 ```bash
-export MEMO_TORI_LANG=en
-python3 memo-tori.py
+export HIRAMEKI_LANG=en
+python3 hirameki.py
 ```
 
 **French:**
 ```bash
-export MEMO_TORI_LANG=fr
-python3 memo-tori.py
+export HIRAMEKI_LANG=fr
+python3 hirameki.py
 ```
 
 ### Method 2: Language-Specific Launchers
@@ -39,12 +39,12 @@ Use the provided launcher scripts:
 
 **English:**
 ```bash
-bash memo-tori-en.sh
+bash hirameki-en.sh
 ```
 
 **French:**
 ```bash
-bash memo-tori-fr.sh
+bash hirameki-fr.sh
 ```
 
 ### Method 3: Desktop Integration
@@ -53,12 +53,12 @@ Copy the language-specific desktop files to your applications directory:
 
 **English version:**
 ```bash
-cp memo-tori-en.desktop ~/.local/share/applications/
+cp hirameki-en.desktop ~/.local/share/applications/
 ```
 
 **French version:**
 ```bash
-cp memo-tori-fr.desktop ~/.local/share/applications/
+cp hirameki-fr.desktop ~/.local/share/applications/
 ```
 
 Both versions will appear separately in your application launcher.
@@ -68,7 +68,7 @@ Both versions will appear separately in your application launcher.
 Add to your `~/.bashrc` or `~/.zshrc`:
 
 ```bash
-export MEMO_TORI_LANG=en  # or fr
+export HIRAMEKI_LANG=en  # or fr
 ```
 
 Then restart your terminal or run:
@@ -82,16 +82,16 @@ You can set up different keyboard shortcuts for each language version:
 
 **For English:**
 ```bash
-# Modify LAUNCH_COMMAND in the setup script to use memo-tori-en.sh
+# Modify LAUNCH_COMMAND in the setup script to use hirameki-en.sh
 bash scripts/setup-keyboard-shortcut.sh
 ```
 
 Or manually configure:
-- Command: `/path/to/memo-tori-en.sh`
+- Command: `/path/to/hirameki-en.sh`
 - Shortcut: `Super+M` (or your preference)
 
 **For French:**
-- Command: `/path/to/memo-tori-fr.sh`
+- Command: `/path/to/hirameki-fr.sh`
 - Shortcut: `Super+Shift+M` (or your preference)
 
 ## How It Works
@@ -109,12 +109,12 @@ All translations are stored in `i18n.py` in the `TRANSLATIONS` dictionary:
 ```python
 TRANSLATIONS = {
     "en": {
-        "window_title": "Memo Tori",
+        "window_title": "Hirameki",
         "submit_button": "Save this idea",
         # ... more translations
     },
     "fr": {
-        "window_title": "Memo Tori",
+        "window_title": "Hirameki",
         "submit_button": "Sauvegarder cette idée",
         # ... more translations
     }
@@ -125,8 +125,8 @@ TRANSLATIONS = {
 
 | Key | English | French | Usage |
 |-----|---------|--------|-------|
-| `window_title` | Memo Tori | Memo Tori | Application window title |
-| `textarea_placeholder` | Your idea: | Ton idée : | Text input placeholder |
+| `window_title` | Hirameki | Hirameki | Application window title |
+| `textarea_label` | I just had this idea: | Je viens d’avoir l’idée suivante : | Visible label above the text field |
 | `counter_format` | {count} / {max} | {count} / {max} | Character counter |
 | `submit_button` | Save this idea | Sauvegarder cette idée | Submit button |
 | `show_list_button` | Ideas list | Liste des idées | Show list button |
@@ -144,12 +144,12 @@ TRANSLATIONS = {
 
 **Test English:**
 ```bash
-MEMO_TORI_LANG=en python3 memo-tori.py
+HIRAMEKI_LANG=en python3 hirameki.py
 ```
 
 **Test French:**
 ```bash
-MEMO_TORI_LANG=fr python3 memo-tori.py
+HIRAMEKI_LANG=fr python3 hirameki.py
 ```
 
 ### Verify Language Detection
@@ -181,8 +181,8 @@ TRANSLATIONS = {
     "en": { ... },
     "fr": { ... },
     "es": {
-        "window_title": "Memo Tori",
-        "textarea_placeholder": "Tu idea:",
+        "window_title": "Hirameki",
+        "textarea_label": "Se me acaba de ocurrir esta idea:",
         "submit_button": "Guardar esta idea",
         # ... add all translation keys
     }
@@ -191,23 +191,23 @@ TRANSLATIONS = {
 
 ### Step 3: Create Launcher (Optional)
 
-Create `memo-tori-es.sh`:
+Create `hirameki-es.sh`:
 
 ```bash
 #!/bin/bash
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-export MEMO_TORI_LANG=es
-exec "$SCRIPT_DIR/.venv/bin/python3" "$SCRIPT_DIR/memo-tori.py" "$@"
+export HIRAMEKI_LANG=es
+exec "$SCRIPT_DIR/.venv/bin/python3" "$SCRIPT_DIR/hirameki.py" "$@"
 ```
 
 ### Step 4: Create Desktop Entry (Optional)
 
-Create `memo-tori-es.desktop` with Spanish metadata.
+Create `hirameki-es.desktop` with Spanish metadata.
 
 ### Step 5: Test
 
 ```bash
-MEMO_TORI_LANG=es python3 memo-tori.py
+HIRAMEKI_LANG=es python3 hirameki.py
 ```
 
 ## Troubleshooting
@@ -216,12 +216,12 @@ MEMO_TORI_LANG=es python3 memo-tori.py
 
 **Check environment variable:**
 ```bash
-echo $MEMO_TORI_LANG
+echo $HIRAMEKI_LANG
 ```
 
 **Unset if needed:**
 ```bash
-unset MEMO_TORI_LANG
+unset HIRAMEKI_LANG
 ```
 
 **Check system locale:**
@@ -235,12 +235,12 @@ locale
 
 ```bash
 # This works:
-MEMO_TORI_LANG=en python3 memo-tori.py
+HIRAMEKI_LANG=en python3 hirameki.py
 
 # This doesn't work (variable set in a different shell):
-export MEMO_TORI_LANG=en
+export HIRAMEKI_LANG=en
 # ... close terminal, open new one
-python3 memo-tori.py  # Variable is gone
+python3 hirameki.py  # Variable is gone
 ```
 
 To make it permanent, add to `~/.bashrc`.
@@ -262,15 +262,15 @@ To make it permanent, add to `~/.bashrc`.
 
 **Important**: The data storage location is the same regardless of language. All language versions share the same ideas file:
 
-- Linux: `~/.local/share/memo-tori/ideas.txt`
-- Windows: `%APPDATA%\memo-tori\ideas.txt`
+- Linux: `~/.local/share/hirameki/ideas.txt`
+- Windows: `%APPDATA%\hirameki\ideas.txt`
 
 This means you can switch languages and still see all your ideas.
 
 ## Best Practices
 
 1. **System Language**: Most users should rely on automatic detection
-2. **Power Users**: Set `MEMO_TORI_LANG` in shell config for consistent language
+2. **Power Users**: Set `HIRAMEKI_LANG` in shell config for consistent language
 3. **Desktop Integration**: Use language-specific `.desktop` files for clarity
 4. **Testing**: Always test both languages when making changes
 

@@ -1,7 +1,7 @@
-#define MyAppName "Memo Tori"
-#define MyAppExeName "memo-tori.exe"
+#define MyAppName "Hirameki"
+#define MyAppExeName "hirameki.exe"
 #define MyAppVersion "__VERSION__"
-#define MyAppPublisher "Memo Tori"
+#define MyAppPublisher "Hirameki"
 #define MyAppId "{{A7B8C9D0-1234-5678-9ABC-DEF012345678}"
 #define MySourceDir "__SOURCE_DIR__"
 
@@ -14,7 +14,7 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir={#MySourceDir}\dist
-OutputBaseFilename=memo-tori-{#MyAppVersion}-setup
+OutputBaseFilename=hirameki-{#MyAppVersion}-setup
 Compression=lzma
 SolidCompression=yes
 ArchitecturesInstallIn64BitMode=x64
@@ -24,8 +24,8 @@ WizardStyle=modern
 Name: "desktopicon"; Description: "Create a Desktop icon"; GroupDescription: "Additional icons:"; Flags: unchecked
 
 [Files]
-Source: "{#MySourceDir}\dist\memo-tori\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#MySourceDir}\dist\memo-tori\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#MySourceDir}\dist\hirameki\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MySourceDir}\dist\hirameki\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

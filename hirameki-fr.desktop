@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Hirameki (Français)
+Comment=Capturer une idée et la stocker localement (interface française)
+Exec=/home/Baudouin/Documents/Projets/Hirameki/hirameki-fr.sh
+Icon=/home/Baudouin/Documents/Projets/Hirameki/assets/icon.png
+Terminal=false
+Categories=Utility;
+StartupWMClass=Hirameki

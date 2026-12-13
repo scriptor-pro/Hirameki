@@ -1,6 +1,6 @@
-# Memo Tori Test Suite
+# Hirameki Test Suite
 
-This directory contains the automated test suite for Memo Tori.
+This directory contains the automated test suite for Hirameki.
 
 ## Overview
 
@@ -111,8 +111,8 @@ pytest --cov=. --cov-report=term-missing --cov-report=html
 - **Target**: 80%+ overall coverage
 - **Critical modules**: 90%+ coverage
   - `i18n.py`
-  - Storage functions in `memo-tori.py`
-  - `Api` class in `memo-tori.py`
+  - Storage functions in `hirameki.py`
+  - `Api` class in `hirameki.py`
 
 ## Test Organization
 
@@ -157,7 +157,7 @@ def test_my_new_test(tmp_path, monkeypatch):
     """Should do something specific"""
     # Arrange - Set up test data
     data_dir = tmp_path / "data"
-    monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
+    monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
     
     # Act - Perform the action
     result = some_function()
@@ -176,7 +176,7 @@ def test_my_new_test(tmp_path, monkeypatch):
 
 ```python
 def test_with_env_var(monkeypatch):
-    monkeypatch.setenv("MEMO_TORI_LANG", "fr")
+    monkeypatch.setenv("HIRAMEKI_LANG", "fr")
     # Test code here
 ```
 
@@ -186,8 +186,8 @@ def test_with_env_var(monkeypatch):
 def test_with_temp_files(tmp_path, monkeypatch):
     data_dir = tmp_path / "data"
     data_file = data_dir / "ideas.txt"
-    monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-    monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+    monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+    monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
 ```
 
 ## Continuous Integration
@@ -301,7 +301,7 @@ def test_language_name(input, expected):
 
 If you get import errors, make sure you're running from the project root:
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 pytest
 ```
 

@@ -1,4 +1,4 @@
-pkgname=memo-tori
+pkgname=hirameki
 pkgver=${PKGVER:-0.1.0}
 pkgrel=1
 pkgdesc="Tiny desktop app to capture a single idea"
@@ -6,15 +6,17 @@ arch=('x86_64')
 license=('MIT')
 depends=('python' 'python-gobject' 'gtk3' 'webkit2gtk')
 makedepends=('python-pip')
+conflicts=('memo-tori')  # renamed from memo-tori in 0.3.0
+replaces=('memo-tori')
 source=("${pkgname}-${pkgver}.tar.gz")
 sha256sums=('SKIP')
 
 package() {
-  local app_dir="$pkgdir/opt/memo-tori"
+  local app_dir="$pkgdir/opt/hirameki"
   local src_root="$srcdir/${pkgname}-${pkgver}"
 
   install -d "$app_dir"
-  cp -a "$src_root/memo-tori.py" "$app_dir/"
+  cp -a "$src_root/hirameki.py" "$app_dir/"
   cp -a "$src_root/i18n.py" "$app_dir/"
   cp -a "$src_root/VERSION" "$app_dir/"
   cp -a "$src_root/web" "$app_dir/"
@@ -24,13 +26,13 @@ package() {
   python -m venv --system-site-packages "$app_dir/.venv"
   "$app_dir/.venv/bin/pip" install --no-cache-dir -r "$app_dir/requirements.txt"
 
-  install -Dm644 "$src_root/packaging/deb/memo-tori.desktop" \
-    "$pkgdir/usr/share/applications/memo-tori.desktop"
+  install -Dm644 "$src_root/packaging/deb/hirameki.desktop" \
+    "$pkgdir/usr/share/applications/hirameki.desktop"
   install -Dm644 "$src_root/assets/icon.png" \
-    "$pkgdir/usr/share/icons/hicolor/512x512/apps/memo-tori.png"
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/hirameki.png"
 
-  install -Dm755 /dev/stdin "$pkgdir/usr/bin/memo-tori" << 'EOF'
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/hirameki" << 'EOF'
 #!/usr/bin/env bash
-exec /opt/memo-tori/.venv/bin/python3 /opt/memo-tori/memo-tori.py "$@"
+exec /opt/hirameki/.venv/bin/python3 /opt/hirameki/hirameki.py "$@"
 EOF
 }

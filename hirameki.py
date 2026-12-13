@@ -8,7 +8,7 @@ from i18n import detect_language, get_translations
 
 BASE_DIR = Path(__file__).resolve().parent
 RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", BASE_DIR))
-APP_ID = "memo-tori"
+APP_ID = "hirameki"
 
 
 def _resource_path(*parts: str) -> Path:
@@ -33,7 +33,7 @@ TRANSLATIONS = get_translations(LANGUAGE)
 
 
 def _resolve_data_dir():
-    env_dir = os.environ.get("MEMO_TORI_DATA_DIR")
+    env_dir = os.environ.get("HIRAMEKI_DATA_DIR")
     if env_dir:
         return Path(env_dir).expanduser()
     if sys.platform == "darwin":
@@ -49,6 +49,32 @@ def _resolve_data_dir():
     else:
         base_dir = Path.home() / ".local" / "share"
     return base_dir / APP_ID
+
+
+LEGACY_APP_ID = "memo-tori"  # the app's name before 0.3.0
+
+
+def _migrate_legacy_data(data_dir):
+    """Bring ideas saved under the old name into data_dir.
+
+    Returns the directory to use: the old one if the file can't be moved,
+    so that no idea ever seems to disappear.
+    """
+    if os.environ.get("HIRAMEKI_DATA_DIR"):
+        return data_dir
+    legacy_file = data_dir.parent / LEGACY_APP_ID / "ideas.txt"
+    if (data_dir / "ideas.txt").exists() or not legacy_file.exists():
+        return data_dir
+    try:
+        data_dir.mkdir(parents=True, exist_ok=True)
+        legacy_file.rename(data_dir / "ideas.txt")
+    except OSError:
+        return legacy_file.parent
+    try:
+        legacy_file.parent.rmdir()  # only if now empty
+    except OSError:
+        pass
+    return data_dir
 
 
 DATA_DIR = _resolve_data_dir()
@@ -109,6 +135,8 @@ class Api:
 
 
 if __name__ == "__main__":
+    DATA_DIR = _migrate_legacy_data(DATA_DIR)
+    DATA_FILE = DATA_DIR / "ideas.txt"
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     html_path = _resource_path("web", "index.html").as_uri()
     window_title = f"{TRANSLATIONS.get('window_title', 'Hirameki')} {VERSION}"

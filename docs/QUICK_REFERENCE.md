@@ -1,17 +1,17 @@
 # Keyboard Shortcut Quick Reference
 
-**One-page guide for setting up Memo Tori keyboard shortcuts**
+**One-page guide for setting up Hirameki keyboard shortcuts**
 
 ---
 
 ## 🚀 Quick Setup (30 seconds)
 
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/setup-keyboard-shortcut.sh
 ```
 
-Then press **Super+M** (Windows key + M) to launch Memo Tori!
+Then press **Super+M** (Windows key + M) to launch Hirameki!
 
 ---
 
@@ -35,12 +35,12 @@ Then press **Super+M** (Windows key + M) to launch Memo Tori!
 
 **Installed via .deb**:
 ```bash
-gtk-launch memo-tori
+gtk-launch hirameki
 ```
 
 **Running from source**:
 ```bash
-/path/to/.venv/bin/python3 /path/to/memo-tori.py
+/path/to/.venv/bin/python3 /path/to/hirameki.py
 ```
 
 ### Desktop Environment Settings

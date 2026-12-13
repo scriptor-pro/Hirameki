@@ -23,7 +23,7 @@ dist/
 
 # (Legacy explicit ignores kept for compatibility)
 dist/*.deb
-dist/memo-tori_*/
+dist/hirameki_*/
 dist/checksums_*.txt
 
 # Test artifacts
@@ -49,3 +49,6 @@ provisoire-images/
 
 # Local data (development)
 data/ideas.txt
+
+# Design checker cache (impeccable)
+.impeccable/hook.cache.json

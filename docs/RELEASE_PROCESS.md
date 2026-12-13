@@ -1,6 +1,6 @@
 # Release Process Documentation
 
-This document describes the complete release process for Memo Tori, including automated and manual methods.
+This document describes the complete release process for Hirameki, including automated and manual methods.
 
 ---
 
@@ -98,7 +98,7 @@ git push origin "v${VERSION}"
 
 Once GitHub Actions completes (or after manual release):
 
-1. Check the [Releases page](https://github.com/YOUR_USERNAME/memo-tori/releases)
+1. Check the [Releases page](https://github.com/scriptor-pro/Hirameki/releases)
 2. Verify the release is published
 3. Test download links
 4. Verify checksums match
@@ -198,9 +198,9 @@ git push origin "$TAG"
 
 # Create release with gh CLI
 gh release create "$TAG" \
-  --title "Memo Tori v${VERSION}" \
+  --title "Hirameki v${VERSION}" \
   --notes-file "RELEASE_NOTES_${VERSION}.md" \
-  "dist/memo-tori_${VERSION}_amd64.deb" \
+  "dist/hirameki_${VERSION}_amd64.deb" \
   "dist/checksums_${VERSION}.txt"
 ```
 
@@ -223,13 +223,13 @@ If you prefer using GitHub's web interface:
 
 ### Step 3: Add Title and Description
 
-- **Release title:** `Memo Tori v0.2.0`
+- **Release title:** `Hirameki v0.2.0`
 - **Description:** Copy content from `RELEASE_NOTES_0.2.0.md`
 
 ### Step 4: Upload Assets
 
 Drag and drop or browse to upload:
-- `dist/memo-tori_0.2.0_amd64.deb`
+- `dist/hirameki_0.2.0_amd64.deb`
 - `dist/checksums_0.2.0.txt`
 
 ### Step 5: Publish
@@ -343,8 +343,8 @@ bash scripts/build-deb.sh
 ```bash
 VERSION=$(cat VERSION)
 cd dist
-sha256sum "memo-tori_${VERSION}_amd64.deb" > "checksums_${VERSION}.txt"
-md5sum "memo-tori_${VERSION}_amd64.deb" >> "checksums_${VERSION}.txt"
+sha256sum "hirameki_${VERSION}_amd64.deb" > "checksums_${VERSION}.txt"
+md5sum "hirameki_${VERSION}_amd64.deb" >> "checksums_${VERSION}.txt"
 ```
 
 ### Problem: GitHub CLI not authenticated
@@ -466,7 +466,7 @@ git tag -a v0.2.0 -m "Release 0.2.0"
 git push origin v0.2.0
 
 # 7. Wait for GitHub Actions to complete
-# 8. Verify release at: https://github.com/YOUR_USERNAME/memo-tori/releases
+# 8. Verify release at: https://github.com/scriptor-pro/Hirameki/releases
 ```
 
 ---

@@ -9,12 +9,12 @@ from unittest.mock import patch, MagicMock
 import sys
 from pathlib import Path
 
-# Add parent directory to path to import memo-tori.py
+# Add parent directory to path to import hirameki.py
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import importlib.util
-spec = importlib.util.spec_from_file_location("memo_tori", "memo-tori.py")
-memo_tori = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(memo_tori)
+spec = importlib.util.spec_from_file_location("hirameki", "hirameki.py")
+hirameki = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hirameki)
 
 
 class TestApiListIdeas:
@@ -25,10 +25,10 @@ class TestApiListIdeas:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.list_ideas()
         
         assert result == []
@@ -40,10 +40,10 @@ class TestApiListIdeas:
         data_dir.mkdir()
         data_file.write_text("My idea", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.list_ideas()
         
         assert result == ["My idea"]
@@ -55,10 +55,10 @@ class TestApiListIdeas:
         data_dir.mkdir()
         data_file.write_text("First\n---\nSecond\n---\nThird", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.list_ideas()
         
         # Should be reversed: newest (Third) first
@@ -74,10 +74,10 @@ class TestApiListIdeas:
         content = "\n---\n".join(ideas)
         data_file.write_text(content, encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.list_ideas()
         
         # Should be reversed
@@ -92,10 +92,10 @@ class TestApiSaveIdea:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.save_idea("My new idea")
         
         assert result == {"ok": True}
@@ -109,10 +109,10 @@ class TestApiSaveIdea:
         data_dir.mkdir()
         data_file.write_text("Existing idea", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.save_idea("New idea")
         
         assert result == {"ok": True}
@@ -124,10 +124,10 @@ class TestApiSaveIdea:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.save_idea(None)
         
         assert result == {"ok": False, "error": "empty"}
@@ -138,10 +138,10 @@ class TestApiSaveIdea:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.save_idea("")
         
         assert result == {"ok": False, "error": "empty"}
@@ -152,10 +152,10 @@ class TestApiSaveIdea:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         
         for text in ["   ", "\t\t", "\n\n", "  \t\n  "]:
             result = api.save_idea(text)
@@ -167,12 +167,12 @@ class TestApiSaveIdea:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         # Create a string longer than MAX_CHARS (5000)
-        long_text = "a" * (memo_tori.MAX_CHARS + 1)
+        long_text = "a" * (hirameki.MAX_CHARS + 1)
         result = api.save_idea(long_text)
         
         assert result == {"ok": False, "error": "too_long"}
@@ -183,12 +183,12 @@ class TestApiSaveIdea:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         # Create a string exactly MAX_CHARS long
-        exact_text = "a" * memo_tori.MAX_CHARS
+        exact_text = "a" * hirameki.MAX_CHARS
         result = api.save_idea(exact_text)
         
         assert result == {"ok": True}
@@ -199,10 +199,10 @@ class TestApiSaveIdea:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         text = "Line 1\nLine 2\nLine 3"
         result = api.save_idea(text)
         
@@ -215,10 +215,10 @@ class TestApiSaveIdea:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         text = "Idée avec accénts 日本語 🎉"
         result = api.save_idea(text)
         
@@ -237,10 +237,10 @@ class TestApiDeleteIdea:
         data_dir.mkdir()
         data_file.write_text("First\n---\nSecond\n---\nThird", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         # Delete index 0 (which is "Third" - the newest)
         result = api.delete_idea(0)
         
@@ -255,10 +255,10 @@ class TestApiDeleteIdea:
         data_dir.mkdir()
         data_file.write_text("Alpha\n---\nBeta\n---\nGamma", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         # Delete index 1 from newest (which is "Beta")
         result = api.delete_idea(1)
         
@@ -274,10 +274,10 @@ class TestApiDeleteIdea:
         data_dir.mkdir()
         data_file.write_text("First\n---\nSecond\n---\nThird", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         # Delete index 2 from newest (which is "First" - the oldest)
         result = api.delete_idea(2)
         
@@ -293,10 +293,10 @@ class TestApiDeleteIdea:
         data_dir.mkdir()
         data_file.write_text("Only idea", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.delete_idea(0)
         
         assert result == {"ok": True}
@@ -310,10 +310,10 @@ class TestApiDeleteIdea:
         data_dir.mkdir()
         data_file.write_text("Idea", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.delete_idea(-1)
         
         assert result == {"ok": False}
@@ -327,10 +327,10 @@ class TestApiDeleteIdea:
         data_dir.mkdir()
         data_file.write_text("First\n---\nSecond", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.delete_idea(2)  # Only 2 ideas (indices 0 and 1)
         
         assert result == {"ok": False}
@@ -346,10 +346,10 @@ class TestApiDeleteIdea:
         data_dir.mkdir()
         data_file.write_text("Idea", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.delete_idea("not_a_number")
         
         assert result == {"ok": False}
@@ -362,10 +362,10 @@ class TestApiDeleteIdea:
         data_dir.mkdir()
         data_file.write_text("First\n---\nSecond", encoding="utf-8")
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.delete_idea("0")  # String "0"
         
         assert result == {"ok": True}
@@ -378,7 +378,7 @@ class TestApiGetTranslations:
     
     def test_get_translations_returns_dict(self):
         """Should return translations dictionary"""
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.get_translations()
         
         assert isinstance(result, dict)
@@ -388,23 +388,23 @@ class TestApiGetTranslations:
         # This test verifies the method returns the TRANSLATIONS dict
         # The language is determined at module load time, so we just verify
         # that get_translations() returns the correct structure
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.get_translations()
         
         # Should have all required translation keys
         assert "submit_button" in result
         assert isinstance(result["submit_button"], str)
         # Verify it matches the module's TRANSLATIONS
-        assert result == memo_tori.TRANSLATIONS
+        assert result == hirameki.TRANSLATIONS
     
     def test_get_translations_has_required_keys(self):
         """Should have all required translation keys"""
-        api = memo_tori.Api()
+        api = hirameki.Api()
         result = api.get_translations()
         
         required_keys = [
             "window_title",
-            "textarea_placeholder",
+            "textarea_label",
             "counter_format",
             "submit_button",
             "show_list_button",
@@ -429,10 +429,10 @@ class TestApiIntegration:
         data_dir = tmp_path / "data"
         data_file = data_dir / "ideas.txt"
         
-        monkeypatch.setattr(memo_tori, "DATA_DIR", data_dir)
-        monkeypatch.setattr(memo_tori, "DATA_FILE", data_file)
+        monkeypatch.setattr(hirameki, "DATA_DIR", data_dir)
+        monkeypatch.setattr(hirameki, "DATA_FILE", data_file)
         
-        api = memo_tori.Api()
+        api = hirameki.Api()
         
         # Start with empty list
         assert api.list_ideas() == []
