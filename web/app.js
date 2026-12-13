@@ -31,6 +31,9 @@ const FALLBACK_TRANSLATIONS = {
   empty_state: "No ideas yet.",
   delete_label: "delete",
   delete_confirm: "Delete this idea?",
+  delete_yes: "Delete",
+  delete_cancel: "Cancel",
+  empty_action: "Write down my first idea",
   html_lang: "en",
 };
 
@@ -39,6 +42,9 @@ const TRASH_ICON =
   '<svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" ' +
   'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
   '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+
+// navigator.platform is deprecated but still the only synchronous signal in WebKit.
+const IS_MAC = /Mac/.test(navigator.platform);
 
 let translations = {};
 let saving = false;
@@ -72,12 +78,13 @@ function applyTranslations() {
 function renderShortcutKeys() {
   const keys = document.getElementById("submit-keys");
   keys.replaceChildren();
+  submitBtn.setAttribute("aria-keyshortcuts", IS_MAC ? "Meta+Enter" : "Control+Enter");
   t("shortcut_keys").split("+").forEach((key, i) => {
     if (i > 0) {
       keys.append("+");
     }
     const kbd = document.createElement("kbd");
-    kbd.textContent = key;
+    kbd.textContent = IS_MAC && key === "Ctrl" ? "Cmd" : key;
     keys.append(kbd);
   });
 }
@@ -123,8 +130,12 @@ async function showList() {
   listTitle.focus();
 }
 
+function isTruncated(text) {
+  return text.length > PREVIEW_CHARS;
+}
+
 function truncate(text) {
-  if (text.length <= PREVIEW_CHARS) {
+  if (!isTruncated(text)) {
     return text;
   }
   // Drop trailing spaces/dots so the ellipsis doesn't read "visible.…".
@@ -140,6 +151,73 @@ function focusAfterDelete(index) {
   boxes[Math.min(index, boxes.length - 1)].focus();
 }
 
+// Micro-confirmation inside the card (agent.md): the question and two
+// buttons replace nothing, they open under the idea. One open at a time.
+function openConfirm(item, label, checkbox, index) {
+  ideasContainer.querySelectorAll(".idea-card.confirming").forEach((other) => {
+    if (other !== item) {
+      closeConfirm(other, false);
+    }
+  });
+
+  const box = document.createElement("div");
+  box.className = "confirm";
+  box.setAttribute("role", "group");
+  const question = document.createElement("p");
+  question.id = `confirm-${index}`;
+  question.textContent = t("delete_confirm");
+  box.setAttribute("aria-labelledby", question.id);
+
+  const yes = document.createElement("button");
+  yes.type = "button";
+  yes.className = "danger";
+  yes.textContent = t("delete_yes");
+  const no = document.createElement("button");
+  no.type = "button";
+  no.className = "secondary";
+  no.textContent = t("delete_cancel");
+
+  yes.addEventListener("click", async () => {
+    yes.disabled = true;
+    no.disabled = true;
+    try {
+      const result = await window.pywebview.api.delete_idea(index);
+      if (result.ok) {
+        await refreshList();
+        focusAfterDelete(index);
+        return;
+      }
+    } catch (error) {
+      console.error("Failed to delete idea:", error);
+    }
+    closeConfirm(item, true);
+  });
+  no.addEventListener("click", () => closeConfirm(item, true));
+  box.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      // Cancel the deletion only; the next Escape leaves the list.
+      event.preventDefault();
+      event.stopPropagation();
+      closeConfirm(item, true);
+    }
+  });
+
+  box.append(question, yes, no);
+  item.classList.add("confirming");
+  item.appendChild(box);
+  yes.focus();
+}
+
+function closeConfirm(item, focusCheckbox) {
+  item.classList.remove("confirming");
+  item.querySelector(".confirm")?.remove();
+  const checkbox = item.querySelector("input[type=checkbox]");
+  checkbox.checked = false;
+  if (focusCheckbox) {
+    checkbox.focus();
+  }
+}
+
 function renderIdeas(ideas) {
   ideasContainer.innerHTML = "";
   emptyState.classList.toggle("hidden", ideas.length > 0);
@@ -151,25 +229,17 @@ function renderIdeas(ideas) {
     const text = document.createElement("p");
     text.id = `idea-${index}`;
     text.textContent = truncate(idea);
+    text.classList.toggle("truncated", isTruncated(idea));
 
     const label = document.createElement("label");
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.setAttribute("aria-describedby", text.id);
-    checkbox.addEventListener("change", async () => {
-      if (!checkbox.checked) {
-        return;
-      }
-      if (!window.confirm(t("delete_confirm"))) {
-        checkbox.checked = false;
-        return;
-      }
-      const result = await window.pywebview.api.delete_idea(index);
-      if (result.ok) {
-        await refreshList();
-        focusAfterDelete(index);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        openConfirm(item, label, checkbox, index);
       } else {
-        checkbox.checked = false;
+        closeConfirm(item, false);
       }
     });
 
@@ -232,6 +302,7 @@ textarea.addEventListener("keydown", (event) => {
 submitBtn.addEventListener("click", submitIdea);
 showListBtn.addEventListener("click", showList);
 showFormBtn.addEventListener("click", showForm);
+document.getElementById("empty-action").addEventListener("click", showForm);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !listView.classList.contains("hidden")) {

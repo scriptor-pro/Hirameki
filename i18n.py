@@ -37,6 +37,9 @@ TRANSLATIONS = {
         "empty_state": "No ideas yet.",
         "delete_label": "delete",
         "delete_confirm": "Delete this idea?",
+        "delete_yes": "Delete",
+        "delete_cancel": "Cancel",
+        "empty_action": "Write down my first idea",
 
         # HTML meta
         "html_lang": "en",
@@ -61,6 +64,9 @@ TRANSLATIONS = {
         "empty_state": "Aucune idée pour le moment.",
         "delete_label": "effacer",
         "delete_confirm": "Effacer cette idée\u202f?",
+        "delete_yes": "Effacer",
+        "delete_cancel": "Annuler",
+        "empty_action": "Noter ma première idée",
 
         # HTML meta
         "html_lang": "fr",
