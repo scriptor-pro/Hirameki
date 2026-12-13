@@ -10,7 +10,7 @@ Get up and running with Hirameki in **2 minutes**!
 
 ### Option A: .deb Package (Recommended for Debian/Ubuntu)
 
-Download from GitHub Releases: https://github.com/scriptor-pro/memo-tori/releases/latest
+Download from GitHub Releases: https://github.com/scriptor-pro/Hirameki/releases/latest
 
 File: `hirameki_0.2.0_amd64.deb`
 

@@ -98,7 +98,7 @@ git push origin "v${VERSION}"
 
 Once GitHub Actions completes (or after manual release):
 
-1. Check the [Releases page](https://github.com/YOUR_USERNAME/memo-tori/releases)
+1. Check the [Releases page](https://github.com/scriptor-pro/Hirameki/releases)
 2. Verify the release is published
 3. Test download links
 4. Verify checksums match
@@ -466,7 +466,7 @@ git tag -a v0.2.0 -m "Release 0.2.0"
 git push origin v0.2.0
 
 # 7. Wait for GitHub Actions to complete
-# 8. Verify release at: https://github.com/YOUR_USERNAME/memo-tori/releases
+# 8. Verify release at: https://github.com/scriptor-pro/Hirameki/releases
 ```
 
 ---

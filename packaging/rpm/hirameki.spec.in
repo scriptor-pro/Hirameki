@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Tiny desktop app to capture a single idea
 
 License:        MIT
-URL:            https://github.com/scriptor-pro/memo-tori
+URL:            https://github.com/scriptor-pro/Hirameki
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      x86_64

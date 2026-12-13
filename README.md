@@ -10,7 +10,7 @@ Hirameki is a tiny desktop app to capture a single idea and store it locally as 
 
 Download installers/packages from GitHub Releases:
 
-- https://github.com/scriptor-pro/memo-tori/releases/latest
+- https://github.com/scriptor-pro/Hirameki/releases/latest
 
 Local builds (from source):
 
