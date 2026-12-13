@@ -13,7 +13,7 @@ fi
 
 VENV_DIR="$ROOT_DIR/.venv-macos"
 DIST_DIR="$ROOT_DIR/dist"
-APP_NAME="Memo Tori"
+APP_NAME="Hirameki"
 ICON_PNG="$ROOT_DIR/assets/icon.png"
 ICON_ICNS="$ROOT_DIR/assets/icon.icns"
 
@@ -60,11 +60,11 @@ fi
   --noconfirm \
   --name "$APP_NAME" \
   --windowed \
-  --osx-bundle-identifier "com.memo-tori.app" \
+  --osx-bundle-identifier "com.hirameki.app" \
   --add-data "$ROOT_DIR/web:web" \
   --add-data "$ROOT_DIR/assets:assets" \
   --add-data "$ROOT_DIR/VERSION:." \
   "${ICON_ARGS[@]}" \
-  "$ROOT_DIR/memo-tori.py"
+  "$ROOT_DIR/hirameki.py"
 
 echo "Built $APP_NAME.app in $DIST_DIR"

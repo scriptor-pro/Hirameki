@@ -1,6 +1,6 @@
-# Testing Guide for Memo Tori
+# Testing Guide for Hirameki
 
-This document provides a quick guide to testing Memo Tori.
+This document provides a quick guide to testing Hirameki.
 
 ## Quick Start
 

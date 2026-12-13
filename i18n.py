@@ -1,9 +1,9 @@
 """
-Internationalization (i18n) module for Hirameki (Memo Tori).
+Internationalization (i18n) module for Hirameki.
 
 Supports English (en) and French (fr) locales.
 Language is determined by:
-1. MEMO_TORI_LANG environment variable (e.g., 'en' or 'fr')
+1. HIRAMEKI_LANG environment variable (e.g., 'en' or 'fr')
 2. System locale (e.g., fr_FR -> 'fr', en_US -> 'en')
 3. Default fallback to English
 """
@@ -76,7 +76,7 @@ def detect_language():
         str: Language code ('en' or 'fr')
     """
     # Check environment variable first
-    env_lang = os.environ.get("MEMO_TORI_LANG", "").lower().strip()
+    env_lang = os.environ.get("HIRAMEKI_LANG", "").lower().strip()
     if env_lang in LANGUAGES:
         return env_lang
     

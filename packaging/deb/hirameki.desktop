@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Hirameki
+Comment=Capture a single idea locally
+Exec=/opt/hirameki/.venv/bin/python3 /opt/hirameki/hirameki.py
+Icon=hirameki
+Terminal=false
+Categories=Utility;
+StartupWMClass=Hirameki

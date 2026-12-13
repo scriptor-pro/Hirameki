@@ -1,6 +1,6 @@
 # Keyboard Shortcuts Guide
 
-This guide explains how to set up and use keyboard shortcuts to launch Memo Tori quickly on Linux.
+This guide explains how to set up and use keyboard shortcuts to launch Hirameki quickly on Linux.
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@ This guide explains how to set up and use keyboard shortcuts to launch Memo Tori
 The easiest way to set up a keyboard shortcut is to run the automated setup script:
 
 ```bash
-cd /path/to/memo-tori
+cd /path/to/hirameki
 bash scripts/setup-keyboard-shortcut.sh
 ```
 
@@ -33,7 +33,7 @@ This will:
 ### What Happens Next?
 
 After running the script:
-- Press **Super+M** to instantly launch Memo Tori
+- Press **Super+M** to instantly launch Hirameki
 - The app opens in a new window ready to capture your idea
 - You can use the shortcut anytime, from any application
 
@@ -136,7 +136,7 @@ The automated script supports the following desktop environments:
 
 2. **GNOME/Cinnamon/MATE**: Verify the keybinding is registered
    ```bash
-   gsettings list-recursively | grep -i "memo-tori"
+   gsettings list-recursively | grep -i "hirameki"
    ```
 
 3. **KDE**: You may need to log out and back in, or restart khotkeys:
@@ -173,19 +173,19 @@ The automated script supports the following desktop environments:
 
 3. Update the key bindings in each DE's setup function accordingly (e.g., `<Super>m` → `<Super><Shift>m`)
 
-### Problem: "gtk-launch memo-tori" not working
+### Problem: "gtk-launch hirameki" not working
 
-**This means Memo Tori is not installed system-wide.**
+**This means Hirameki is not installed system-wide.**
 
 **Solution**: Use the full path instead:
 
 1. Edit your desktop environment's shortcut and replace:
    ```
-   gtk-launch memo-tori
+   gtk-launch hirameki
    ```
    with:
    ```
-   /path/to/memo-tori/.venv/bin/python3 /path/to/memo-tori/memo-tori.py
+   /path/to/hirameki/.venv/bin/python3 /path/to/hirameki/hirameki.py
    ```
 
    Or run the setup script again - it should auto-detect if you're running from source.
@@ -202,12 +202,12 @@ Choose the appropriate command based on your installation:
 
 **Installed via .deb package**:
 ```bash
-gtk-launch memo-tori
+gtk-launch hirameki
 ```
 
 **Running from source**:
 ```bash
-/path/to/memo-tori/.venv/bin/python3 /path/to/memo-tori/memo-tori.py
+/path/to/hirameki/.venv/bin/python3 /path/to/hirameki/hirameki.py
 ```
 
 Replace the path with your actual installation directory.
@@ -229,7 +229,7 @@ Replace the path with your actual installation directory.
 4. Click **Custom Shortcuts** at the bottom
 5. Click the **+** button to add a new shortcut
 6. Enter:
-   - **Name**: Launch Memo Tori
+   - **Name**: Launch Hirameki
    - **Command**: (see command above)
    - **Shortcut**: Click "Set Shortcut" and press Super+M
 7. Click **Add**
@@ -251,7 +251,7 @@ Replace the path with your actual installation directory.
 1. Open **System** → **Preferences** → **Hardware** → **Keyboard Shortcuts**
 2. Click **Add**
 3. Enter:
-   - **Name**: Launch Memo Tori
+   - **Name**: Launch Hirameki
    - **Command**: (see command above)
 4. Click **Apply**
 5. Click on the new entry and press **Super+M**
@@ -263,7 +263,7 @@ Replace the path with your actual installation directory.
 3. Click **Custom Shortcuts** category
 4. Click the **+** button
 5. Enter:
-   - **Name**: Launch Memo Tori
+   - **Name**: Launch Hirameki
    - **Command**: (see command above)
 6. Click **Add**
 7. Click on the new entry and press **Super+M**
@@ -279,7 +279,7 @@ Replace the path with your actual installation directory.
 
 2. Add this line:
    ```
-   bindsym $mod+m exec /path/to/.venv/bin/python3 /path/to/memo-tori.py
+   bindsym $mod+m exec /path/to/.venv/bin/python3 /path/to/hirameki.py
    ```
 
 3. Save the file and reload the configuration:
@@ -301,7 +301,7 @@ Replace the path with your actual installation directory.
    ```xml
    <keybind key="W-m">
      <action name="Execute">
-       <command>/path/to/.venv/bin/python3 /path/to/memo-tori.py</command>
+       <command>/path/to/.venv/bin/python3 /path/to/hirameki.py</command>
      </action>
    </keybind>
    ```
@@ -333,7 +333,7 @@ You can set up additional shortcuts if desired:
 
 If you want to make the shortcut simpler, you can:
 
-1. Install Memo Tori system-wide via a .deb package (see packaging documentation)
+1. Install Hirameki system-wide via a .deb package (see packaging documentation)
 2. Create a wrapper script in `/usr/local/bin/`
 3. Use that wrapper as the command instead
 
@@ -345,7 +345,7 @@ If you use a custom launcher like:
 - **Albert**
 - **Ulauncher**
 
-Memo Tori will appear automatically in these launchers after you copy the `.desktop` file to `~/.local/share/applications/`.
+Hirameki will appear automatically in these launchers after you copy the `.desktop` file to `~/.local/share/applications/`.
 
 ### Checking Active Shortcuts
 
@@ -387,7 +387,7 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>m" --reset
 Use the settings GUI to remove the custom shortcut, or use gsettings to reset the schema.
 
 **KDE**:
-Remove the `Data_memo_tori` section from `~/.config/khotkeysrc` and restart khotkeys.
+Remove the `Data_hirameki` section from `~/.config/khotkeysrc` and restart khotkeys.
 
 **i3/Sway**:
 Remove the `bindsym $mod+m` line from your config and reload.

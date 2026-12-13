@@ -12,7 +12,7 @@ if (-not $version) {
 }
 
 $distDir = Join-Path $root "dist"
-$buildDir = Join-Path $distDir "memo-tori"
+$buildDir = Join-Path $distDir "hirameki"
 $venvDir = Join-Path $root ".venv-win"
 
 if (Test-Path $buildDir) { Remove-Item $buildDir -Recurse -Force }
@@ -27,21 +27,21 @@ if (-not (Test-Path $venvDir)) {
 
 & "$venvDir\Scripts\pyinstaller" `
   --noconfirm `
-  --name "memo-tori" `
+  --name "hirameki" `
   --windowed `
   --add-data "$root\web;web" `
   --add-data "$root\assets;assets" `
   --add-data "$root\VERSION;." `
-  "$root\memo-tori.py"
+  "$root\hirameki.py"
 
-$exeSource = Join-Path $root "dist\memo-tori\memo-tori.exe"
+$exeSource = Join-Path $root "dist\hirameki\hirameki.exe"
 if (-not (Test-Path $exeSource)) {
   throw "Executable not found at $exeSource"
 }
 
 $issTemplate = Get-Content "$root\packaging\windows\installer.iss" -Raw
 $issContent = $issTemplate.Replace("__VERSION__", $version).Replace("__SOURCE_DIR__", $root)
-$issPath = Join-Path $root "dist\memo-tori-installer.iss"
+$issPath = Join-Path $root "dist\hirameki-installer.iss"
 Set-Content -Path $issPath -Value $issContent -Encoding ASCII
 
 $inno = Get-Command "iscc" -ErrorAction SilentlyContinue

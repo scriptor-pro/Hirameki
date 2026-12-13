@@ -30,13 +30,13 @@ jobs:
         with:
           tag_name: ${{ github.event.release.tag_name }}
           files: |
-            dist/memo-tori-*-macos.dmg
+            dist/hirameki-*-macos.dmg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload DMG
         uses: actions/upload-artifact@v4
         with:
-          name: memo-tori-macos-dmg
-          path: dist/memo-tori-*-macos.dmg
+          name: hirameki-macos-dmg
+          path: dist/hirameki-*-macos.dmg
           retention-days: 90

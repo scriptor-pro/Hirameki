@@ -35,12 +35,12 @@ jobs:
         with:
           tag_name: ${{ github.event.release.tag_name }}
           files: |
-            dist\memo-tori-*-setup.exe
+            dist\hirameki-*-setup.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: memo-tori-windows-installer
-          path: dist\memo-tori-*-setup.exe
+          name: hirameki-windows-installer
+          path: dist\hirameki-*-setup.exe

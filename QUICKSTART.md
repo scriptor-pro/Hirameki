@@ -1,6 +1,6 @@
-# Memo Tori - Quick Start Guide
+# Hirameki - Quick Start Guide
 
-Get up and running with Memo Tori in **2 minutes**!
+Get up and running with Hirameki in **2 minutes**!
 
 ---
 
@@ -12,7 +12,7 @@ Get up and running with Memo Tori in **2 minutes**!
 
 Download from GitHub Releases: https://github.com/scriptor-pro/memo-tori/releases/latest
 
-File: `memo-tori_0.2.0_amd64.deb`
+File: `hirameki_0.2.0_amd64.deb`
 
 **Compatible with:**
 - Debian 11+
@@ -25,7 +25,7 @@ File: `memo-tori_0.2.0_amd64.deb`
 
 ```bash
 git clone [your-repo-url]
-cd memo-tori
+cd hirameki
 ```
 
 ---
@@ -35,7 +35,7 @@ cd memo-tori
 ### If using .deb package:
 
 ```bash
-sudo dpkg -i memo-tori_0.2.0_amd64.deb
+sudo dpkg -i hirameki_0.2.0_amd64.deb
 sudo apt-get install -f  # Fix any missing dependencies
 ```
 
@@ -60,7 +60,7 @@ pip install -r requirements.txt
 bash scripts/setup-keyboard-shortcut.sh
 ```
 
-This will configure **Super+M** to launch Memo Tori instantly!
+This will configure **Super+M** to launch Hirameki instantly!
 
 **Supported desktop environments:**
 - XFCE, GNOME, KDE, MATE, Cinnamon, i3, Sway, LXDE, LXQt
@@ -71,43 +71,43 @@ This will configure **Super+M** to launch Memo Tori instantly!
 
 ### If installed via .deb:
 ```bash
-memo-tori
+hirameki
 ```
 
 ### If running from source:
 ```bash
-python3 memo-tori.py
+python3 hirameki.py
 ```
 
 ### Or use the keyboard shortcut:
 Press **Super+M** (Windows key + M)
 
 ### Or from app launcher:
-Search for "Memo Tori" in your application menu
+Search for "Hirameki" in your application menu
 
 ---
 
 ## 🌐 Step 5: Choose Your Language
 
-Memo Tori auto-detects your system language (English or French).
+Hirameki auto-detects your system language (English or French).
 
 **To force a specific language:**
 
 **English:**
 ```bash
-MEMO_TORI_LANG=en memo-tori
+HIRAMEKI_LANG=en hirameki
 ```
 
 **French:**
 ```bash
-MEMO_TORI_LANG=fr memo-tori
+HIRAMEKI_LANG=fr hirameki
 ```
 
 ---
 
 ## ✅ You're Ready!
 
-The window title should show: **"Memo Tori 0.2.0"**
+The window title should show: **"Hirameki 0.2.0"**
 
 ### Now you can:
 
@@ -117,8 +117,8 @@ The window title should show: **"Memo Tori 0.2.0"**
 4. **Delete ideas** by checking the box next to them
 
 ### Data location:
-- Linux: `~/.local/share/memo-tori/ideas.txt`
-- Windows: `%APPDATA%\memo-tori\ideas.txt`
+- Linux: `~/.local/share/hirameki/ideas.txt`
+- Windows: `%APPDATA%\hirameki\ideas.txt`
 
 ---
 
@@ -136,7 +136,7 @@ The window title should show: **"Memo Tori 0.2.0"**
 ## 🎯 Quick Tips
 
 ### Keyboard Shortcuts
-- **Super+M** - Launch Memo Tori (after setup)
+- **Super+M** - Launch Hirameki (after setup)
 - **Tab** - Navigate between fields
 - **Enter** (in textarea) - New line
 - **Ctrl+Enter** - Could be mapped to save (in future)
@@ -144,7 +144,7 @@ The window title should show: **"Memo Tori 0.2.0"**
 ### Language Switching
 Set permanently in `~/.bashrc`:
 ```bash
-echo 'export MEMO_TORI_LANG=en' >> ~/.bashrc
+echo 'export HIRAMEKI_LANG=en' >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -154,7 +154,7 @@ You can run multiple instances, but they share the same data file.
 ### Backup Your Ideas
 Simply copy the file:
 ```bash
-cp ~/.local/share/memo-tori/ideas.txt ~/backup/ideas-backup.txt
+cp ~/.local/share/hirameki/ideas.txt ~/backup/ideas-backup.txt
 ```
 
 ---
@@ -188,7 +188,7 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>m"
 
 **Force your language:**
 ```bash
-MEMO_TORI_LANG=en memo-tori  # or MEMO_TORI_LANG=fr
+HIRAMEKI_LANG=en hirameki  # or HIRAMEKI_LANG=fr
 ```
 
 **Check system locale:**
@@ -210,7 +210,7 @@ See [RELEASE_NOTES_0.2.0.md](RELEASE_NOTES_0.2.0.md) for full details.
 
 ## 🎊 Success!
 
-You're now ready to capture ideas instantly with Memo Tori!
+You're now ready to capture ideas instantly with Hirameki!
 
 Press **Super+M** anytime to jot down your thoughts. Simple, fast, private.
 

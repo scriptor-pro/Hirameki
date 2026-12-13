@@ -12,16 +12,16 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 # Check if installed via .deb (gtk-launch works)
 if command -v gtk-launch &> /dev/null && gtk-launch --version &> /dev/null; then
-    LAUNCH_COMMAND="gtk-launch memo-tori"
+    LAUNCH_COMMAND="gtk-launch hirameki"
 else
     # Running from source - use full path
     VENV_PYTHON="$PROJECT_ROOT/.venv/bin/python3"
-    MAIN_SCRIPT="$PROJECT_ROOT/memo-tori.py"
+    MAIN_SCRIPT="$PROJECT_ROOT/hirameki.py"
     
     if [ -f "$VENV_PYTHON" ] && [ -f "$MAIN_SCRIPT" ]; then
         LAUNCH_COMMAND="$VENV_PYTHON $MAIN_SCRIPT"
     else
-        echo "Error: Could not find venv Python or memo-tori.py"
+        echo "Error: Could not find venv Python or hirameki.py"
         echo "Expected: $VENV_PYTHON and $MAIN_SCRIPT"
         exit 1
     fi
@@ -266,9 +266,9 @@ setup_i3() {
     fi
     
     # Check if the binding already exists
-    if grep -Eq "bindsym Control\+Shift\+h exec.*memo-tori" "$I3_CONFIG" 2>/dev/null; then
+    if grep -Eq "bindsym Control\+Shift\+h exec.*hirameki" "$I3_CONFIG" 2>/dev/null; then
         echo "Shortcut Ctrl+Shift+H already exists in config. Updating..."
-        sed -E -i "s|bindsym Control\+Shift\+h exec.*memo-tori.*|bindsym Control+Shift+h exec $LAUNCH_COMMAND|" "$I3_CONFIG"
+        sed -E -i "s|bindsym Control\+Shift\+h exec.*hirameki.*|bindsym Control+Shift+h exec $LAUNCH_COMMAND|" "$I3_CONFIG"
     else
         echo "Adding new shortcut to config..."
         echo "" >> "$I3_CONFIG"

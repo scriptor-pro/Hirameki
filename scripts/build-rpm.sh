@@ -20,10 +20,10 @@ SPECS_DIR="$RPM_TOPDIR/SPECS"
 
 mkdir -p "$SOURCES_DIR" "$SPECS_DIR" "$RPM_TOPDIR/BUILD" "$RPM_TOPDIR/BUILDROOT" "$RPM_TOPDIR/RPMS" "$RPM_TOPDIR/SRPMS"
 
-TARBALL_NAME="memo-tori-${VERSION}.tar.gz"
+TARBALL_NAME="hirameki-${VERSION}.tar.gz"
 TARBALL_PATH="$SOURCES_DIR/$TARBALL_NAME"
 
-echo "Building RPM for Memo Tori v$VERSION"
+echo "Building RPM for Hirameki v$VERSION"
 
 tar \
   --exclude=".git" \
@@ -33,13 +33,13 @@ tar \
   --exclude=".venv-*" \
   --exclude="htmlcov" \
   --exclude=".pytest_cache" \
-  --transform "s,^${REPO_DIRNAME},memo-tori-${VERSION}," \
+  --transform "s,^${REPO_DIRNAME},hirameki-${VERSION}," \
   -czf "$TARBALL_PATH" \
   -C "$ROOT_DIR/.." \
   "$REPO_DIRNAME"
 
-SPEC_TEMPLATE="$ROOT_DIR/packaging/rpm/memo-tori.spec.in"
-SPEC_PATH="$SPECS_DIR/memo-tori.spec"
+SPEC_TEMPLATE="$ROOT_DIR/packaging/rpm/hirameki.spec.in"
+SPEC_PATH="$SPECS_DIR/hirameki.spec"
 
 if [ ! -f "$SPEC_TEMPLATE" ]; then
   echo "Error: Spec template not found: $SPEC_TEMPLATE" >&2

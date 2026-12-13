@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prepare a new release of Memo Tori
+# Prepare a new release of Hirameki
 # This script helps automate the release preparation process
 
 set -e
@@ -10,7 +10,7 @@ ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$ROOT_DIR"
 
 echo "=================================="
-echo "Memo Tori Release Preparation"
+echo "Hirameki Release Preparation"
 echo "=================================="
 echo ""
 
@@ -96,7 +96,7 @@ fi
 # Generate checksums
 echo ""
 echo "Generating checksums..."
-DEB_FILE="dist/memo-tori_${VERSION}_amd64.deb"
+DEB_FILE="dist/hirameki_${VERSION}_amd64.deb"
 CHECKSUMS_FILE="dist/checksums_${VERSION}.txt"
 
 if [ ! -f "$DEB_FILE" ]; then
@@ -105,8 +105,8 @@ if [ ! -f "$DEB_FILE" ]; then
 fi
 
 cd dist
-sha256sum "memo-tori_${VERSION}_amd64.deb" > "checksums_${VERSION}.txt"
-md5sum "memo-tori_${VERSION}_amd64.deb" >> "checksums_${VERSION}.txt"
+sha256sum "hirameki_${VERSION}_amd64.deb" > "checksums_${VERSION}.txt"
+md5sum "hirameki_${VERSION}_amd64.deb" >> "checksums_${VERSION}.txt"
 cd ..
 
 echo "✓ Checksums generated: $CHECKSUMS_FILE"

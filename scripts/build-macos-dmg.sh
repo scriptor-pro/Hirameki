@@ -13,9 +13,9 @@ if [[ -z "$VERSION" ]]; then
 fi
 
 DIST_DIR="$ROOT_DIR/dist"
-APP_NAME="Memo Tori"
+APP_NAME="Hirameki"
 APP_PATH="$DIST_DIR/$APP_NAME.app"
-DMG_PATH="$DIST_DIR/memo-tori-${VERSION}-macos.dmg"
+DMG_PATH="$DIST_DIR/hirameki-${VERSION}-macos.dmg"
 
 mkdir -p "$DIST_DIR"
 

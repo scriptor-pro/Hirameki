@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Hirameki (English)
+Comment=Capture a single idea locally (English interface)
+Exec=/home/Baudouin/Documents/Projets/Hirameki/hirameki-en.sh
+Icon=/home/Baudouin/Documents/Projets/Hirameki/assets/icon.png
+Terminal=false
+Categories=Utility;
+StartupWMClass=Hirameki

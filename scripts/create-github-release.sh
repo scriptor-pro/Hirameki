@@ -1,5 +1,5 @@
 #!/bin/bash
-# Create a GitHub release for Memo Tori
+# Create a GitHub release for Hirameki
 # Requires: gh (GitHub CLI) - https://cli.github.com/
 
 set -e
@@ -50,7 +50,7 @@ fi
 ASSETS=()
 
 # .deb (required)
-DEB_FILE="dist/memo-tori_${VERSION}_amd64.deb"
+DEB_FILE="dist/hirameki_${VERSION}_amd64.deb"
 if [ ! -f "$DEB_FILE" ]; then
     echo "Error: Package file not found: $DEB_FILE"
     echo "Build it first with: bash scripts/build-deb.sh"
@@ -59,19 +59,19 @@ fi
 ASSETS+=("$DEB_FILE")
 
 # AppImage (optional)
-APPIMAGE_FILE="dist/memo-tori-${VERSION}-x86_64.AppImage"
+APPIMAGE_FILE="dist/hirameki-${VERSION}-x86_64.AppImage"
 if [ -f "$APPIMAGE_FILE" ]; then
     ASSETS+=("$APPIMAGE_FILE")
 fi
 
 # Arch package (optional)
-ARCH_PKG_FILE="dist/arch/memo-tori-${VERSION}-1-x86_64.pkg.tar.zst"
+ARCH_PKG_FILE="dist/arch/hirameki-${VERSION}-1-x86_64.pkg.tar.zst"
 if [ -f "$ARCH_PKG_FILE" ]; then
     ASSETS+=("$ARCH_PKG_FILE")
 fi
 
 # RPM package (optional)
-RPM_GLOB=(dist/rpm/RPMS/*/memo-tori-${VERSION}-*.rpm)
+RPM_GLOB=(dist/rpm/RPMS/*/hirameki-${VERSION}-*.rpm)
 if [ -f "${RPM_GLOB[0]}" ]; then
     ASSETS+=("${RPM_GLOB[@]}")
 fi
@@ -124,7 +124,7 @@ git push origin "$TAG" || {
 # Extract release title from release notes
 RELEASE_TITLE=$(grep -m 1 "^# " "$RELEASE_NOTES" | sed 's/^# //')
 if [ -z "$RELEASE_TITLE" ]; then
-    RELEASE_TITLE="Memo Tori $VERSION"
+    RELEASE_TITLE="Hirameki $VERSION"
 fi
 
 echo ""
