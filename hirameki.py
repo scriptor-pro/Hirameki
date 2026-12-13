@@ -134,7 +134,32 @@ class Api:
         return TRANSLATIONS
 
 
+def _set_linux_identity():
+    """Make the window match hirameki.desktop and carry the theme icon.
+
+    Panels and docks (XFCE, GNOME, KDE, Cinnamon, MATE) pair a window with its
+    launcher through WM_CLASS (X11) or app_id (Wayland), both derived from the
+    program name. It must be set before GTK initialises, i.e. before
+    Gtk is imported here or by pywebview.
+    """
+    if not sys.platform.startswith("linux"):
+        return
+    try:
+        import gi
+        from gi.repository import GLib
+
+        GLib.set_prgname("hirameki")  # WM_CLASS "hirameki", "Hirameki"; Wayland app_id
+        GLib.set_application_name("Hirameki")
+        gi.require_version("Gtk", "3.0")
+        from gi.repository import Gtk
+
+        Gtk.Window.set_default_icon_name("hirameki")
+    except (ImportError, ValueError):
+        pass  # no GTK: pywebview will pick another backend
+
+
 if __name__ == "__main__":
+    _set_linux_identity()
     DATA_DIR = _migrate_legacy_data(DATA_DIR)
     DATA_FILE = DATA_DIR / "ideas.txt"
     DATA_DIR.mkdir(parents=True, exist_ok=True)

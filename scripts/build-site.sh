@@ -11,7 +11,8 @@ rm -rf "$ROOT/build/site"
 mkdir -p "$OUT"
 cp -a "$ROOT/site/." "$OUT/"
 cp -a "$ROOT/web/fonts" "$OUT/fonts"
-cp -a "$ROOT/assets/favicon/favicon.svg" "$OUT/favicon.svg"
+cp -a "$ROOT/assets/icon.svg" "$OUT/favicon.svg"
+cp -a "$ROOT/assets/favicon/favicon.ico" "$ROOT/assets/favicon/apple-touch-icon.png" "$OUT/"
 sed -i "s/{{VERSION}}/$VERSION/g" "$OUT/index.html"
 
 if grep -q '{{' "$OUT/index.html"; then

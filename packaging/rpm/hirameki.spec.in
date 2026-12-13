@@ -38,14 +38,14 @@ cp -a hirameki.py %{buildroot}/opt/hirameki/
 cp -a i18n.py %{buildroot}/opt/hirameki/
 cp -a VERSION %{buildroot}/opt/hirameki/
 cp -a web %{buildroot}/opt/hirameki/
-cp -a assets %{buildroot}/opt/hirameki/
 cp -a requirements.txt %{buildroot}/opt/hirameki/
 
 python3 -m venv --system-site-packages %{buildroot}/opt/hirameki/.venv
 %{buildroot}/opt/hirameki/.venv/bin/pip install --no-cache-dir -r %{buildroot}/opt/hirameki/requirements.txt
 
 install -Dm644 packaging/deb/hirameki.desktop %{buildroot}/usr/share/applications/hirameki.desktop
-install -Dm644 assets/icon.png %{buildroot}/usr/share/icons/hicolor/512x512/apps/hirameki.png
+mkdir -p %{buildroot}/usr/share/icons
+cp -a assets/icons/hicolor %{buildroot}/usr/share/icons/
 
 install -Dm755 /dev/stdin %{buildroot}/usr/bin/hirameki <<'EOF'
 #!/usr/bin/env bash
@@ -56,6 +56,6 @@ EOF
 /opt/hirameki
 /usr/bin/hirameki
 /usr/share/applications/hirameki.desktop
-/usr/share/icons/hicolor/512x512/apps/hirameki.png
+/usr/share/icons/hicolor/*/apps/hirameki.*
 
 %changelog

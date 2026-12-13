@@ -5,6 +5,26 @@ All notable changes to Hirameki (named Memo Tori up to 0.2.x) will be documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-13
+
+### Changed
+- The .deb uses Debian's pywebview (`python3-webview (>= 5)`) instead of a private
+  virtual environment filled by pip: about 6 MB down to a few hundred KB, security
+  fixes through Debian updates. It is now `Architecture: all`
+  (`hirameki_0.3.1_all.deb`) and needs Debian 13 or Ubuntu 24.04 or later.
+- The .deb installs a `hirameki` command; every package's launcher runs it.
+- The .rpm and the AUR package no longer copy the unused `assets/` folder into
+  `/opt/hirameki`; the .rpm keeps its private pywebview for now.
+- New app icon in the app's colours (washi tile, indigo rim and spark, vermilion
+  flash), installed as a scalable SVG plus PNGs from 16 to 512 px in the hicolor
+  theme, with a simplified drawing for 16–24 px. The site uses it as favicon.
+
+### Fixed
+- Panels and docks (XFCE, GNOME, KDE, Cinnamon, MATE) now pair the window with
+  its launcher and show its icon: the program name is set to `hirameki`
+  (WM_CLASS `Hirameki`, Wayland app_id `hirameki`) and the window carries the
+  theme icon.
+
 ## [0.3.0] - 2026-12-13
 
 ### Changed
