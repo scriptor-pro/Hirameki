@@ -56,9 +56,13 @@ if ! command -v "$PYTEST" &> /dev/null; then
     exit 0
 fi
 
-# Run tests
-cd "$PROJECT_ROOT"
-$PYTEST --quiet --tb=line
+# Run the tests on what is being committed (the index), not on the working
+# tree: partial commits and forgotten "git add" must not pass by accident.
+STAGED_DIR="$(mktemp -d)" || exit 1
+trap 'rm -rf "$STAGED_DIR"' EXIT
+git checkout-index --all --prefix="$STAGED_DIR/"
+cd "$STAGED_DIR"
+"$PYTEST" --quiet --tb=line -p no:cacheprovider --no-cov
 
 # Check if tests passed
 if [ $? -ne 0 ]; then
