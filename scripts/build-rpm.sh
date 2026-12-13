@@ -48,7 +48,10 @@ fi
 
 sed "s/@VERSION@/${VERSION}/g" "$SPEC_TEMPLATE" > "$SPEC_PATH"
 
+# --nodeps: BuildRequires are checked against the host's RPM database, which
+# is empty on Debian/Ubuntu (CI builds there); runtime Requires are unaffected.
 rpmbuild \
+  --nodeps \
   --define "_topdir $RPM_TOPDIR" \
   -ba "$SPEC_PATH"
 
